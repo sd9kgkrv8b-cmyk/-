@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>浙江档案中级职称考试-600题离线刷题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "宋体", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 10px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2c3e50;
+        }
+        .header h1 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .header .info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .header .info-item {
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: #e8f4f8;
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: #3498db;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        .btn-default {
+            background: #95a5a6;
+            color: #fff;
+        }
+        .btn-default:hover {
+            background: #7f8c8d;
+        }
+        .question-area {
+            margin: 20px 0;
+        }
+        .question-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .question-title .subject {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #f1c40f;
+            color: #333;
+            font-size: 12px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+        .question-title .type {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #e67e22;
+            color: #fff;
+            font-size: 12px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+        .options {
+            margin-bottom: 20px;
+        }
+        .option-item {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+        }
+        .option-item.checked {
+            border-color: #3498db;
+            background: #e8f4f8;
+        }
+        .option-item.correct {
+            border-color: #2ecc71;
+            background: #e8fdf0;
+        }
+        .option-item.wrong {
+            border-color: #e74c3c;
+            background: #fef0f0;
+        }
+        .operate-btn {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .analysis-area {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background: #f0f8ff;
+            display: none;
+        }
+        .analysis-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 10px;
+        }
+        .analysis-content {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .tab-area {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 20px 0;
+        }
+        .tab-item {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px 5px 0 0;
+            cursor: pointer;
+            background: #f5f7fa;
+        }
+        .tab-item.active {
+            background: #3498db;
+            color: #fff;
+            border-color: #3498db;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .stat-area {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .stat-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .stat-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .stat-item {
+            padding: 5px 10px;
+            background: #fff;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+        .error-list {
+            margin-top: 10px;
+        }
+        .error-item {
+            padding: 10px;
+            border: 1px solid #e74c3c;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background: #fef0f0;
+        }
+        .error-item .q-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .error-item .q-ans {
+            color: #e74c3c;
+            margin: 5px 0;
+        }
+        .error-item .q-analysis {
+            font-size: 14px;
+            color: #666;
+        }
+        .empty-btn {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .page-num {
+            text-align: center;
+            font-size: 14px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .question-title {
+                font-size: 15px;
+                padding: 8px;
+            }
+            .btn {
+                padding: 7px 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>浙江省档案中级职称考试 600题离线刷题系统</h1>
+            <div class="info">
+                <div class="info-item">单选300题×1分</div>
+                <div class="info-item">多选150题×2分</div>
+                <div class="info-item">判断150题×1分</div>
+                <div class="info-item">满分600分</div>
+            </div>
+        </div>
+
+        <div class="stat-area">
+            <div class="stat-title">做题统计</div>
+            <div class="stat-list">
+                <div class="stat-item">总题数：<span id="totalNum">600</span></div>
+                <div class="stat-item">已做：<span id="doneNum">0</span></div>
+                <div class="stat-item">未做：<span id="undoneNum">600</span></div>
+                <div class="stat-item">总正确率：<span id="totalRate">0.00%</span></div>
+                <div class="stat-item">单选正确率：<span id="singleRate">0.00%</span></div>
+                <div class="stat-item">多选正确率：<span id="multiRate">0.00%</span></div>
+                <div class="stat-item">判断正确率：<span id="judgeRate">0.00%</span></div>
+            </div>
+        </div>
+
+        <div class="tab-area">
+            <div class="tab-item active" data-tab="刷题">刷题模式</div>
+            <div class="tab-item" data-tab="错题本">错题本</div>
+        </div>
+
+        <div class="tab-content active" id="刷题">
+            <div class="page-num">第<span id="currentQ">1</span>题 / 共600题</div>
+            <div class="question-area" id="questionBox"></div>
+            <div class="operate-btn">
+                <button class="btn btn-default" id="prevQ">上一题</button>
+                <button class="btn btn-primary" id="showAnalysis">查看解析</button>
+                <button class="btn btn-danger" id="addError">加入错题本</button>
+                <button class="btn btn-default" id="nextQ">下一题</button>
+            </div>
+            <div class="analysis-area" id="analysisBox">
+                <div class="analysis-title">答案与解析</div>
+                <div class="analysis-content" id="analysisContent"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="错题本">
+            <div class="stat-title">我的错题本（<span id="errorNum">0</span>题）</div>
+            <div class="error-list" id="errorList">
+                <div style="text-align: center; color: #666; padding: 20px;">暂无错题，快来刷题吧！</div>
+            </div>
+            <div class="empty-btn">
+                <button class="btn btn-danger" id="clearError">清空错题本</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. 初始化数据
+        const questionBank = [
+            // ===================== 单选 1-300 =====================
+            {id:1,subject:"档案事业概论",type:"单选",score:1,title:"档案的本质属性是（）",options:{A:"信息性",B:"原始记录性",C:"文化性",D:"社会性"},answer:["B"],analysis:"根据大纲，档案的本质属性是原始记录性，这是档案区别于其他事物的根本特征。"},
+            {id:2,subject:"档案事业概论",type:"单选",score:1,title:"我国迄今发现的世界最早的纸质档案是（）",options:{A:"居延汉简",B:"甘肃放马滩纸",C:"马王堆帛书",D:"敦煌文书"},answer:["B"],analysis:"大纲明确指出，甘肃“放马滩纸”形成于西汉初期，是世界最早的纸质档案。"},
+            {id:3,subject:"档案法治建设",type:"单选",score:1,title:"《中华人民共和国档案法》最新修订并施行的年份是（）",options:{A:"1988年",B:"1996年",C:"2016年",D:"2020年"},answer:["D"],analysis:"大纲规定，2020年6月20日第十三届全国人大常委会第十九次会议对《档案法》进行全面修订。"},
+            {id:4,subject:"档案事业概论",type:"单选",score:1,title:"我国档案工作的基本原则核心是（）",options:{A:"统一领导、分级管理",B:"维护档案完整与安全",C:"便于社会各方面利用",D:"依法治档"},answer:["A"],analysis:"《档案法》确立的档案工作基本原则中，“统一领导、分级管理”是核心。"},
+            {id:5,subject:"外国文件与档案管理",type:"单选",score:1,title:"世界上第一部专门的档案法诞生于（）",options:{A:"英国",B:"法国",C:"美国",D:"德国"},answer:["B"],analysis:"大纲明确，1794年法国《穑月七日档案法令》是世界上第一部专门档案法。"},
+            {id:6,subject:"档案工作实务",type:"单选",score:1,title:"文书档案的定期保管期限不包括以下哪类（）",options:{A:"10年",B:"20年",C:"30年",D:"永久"},answer:["B"],analysis:"根据档案保管期限规定，文书档案定期保管期限分为10年和30年，永久为长期保管类别。"},
+            {id:7,subject:"档案工作实务",type:"单选",score:1,title:"现行归档文件整理的基本单位是（）",options:{A:"卷",B:"件",C:"册",D:"盒"},answer:["B"],analysis:"大纲要求，归档文件整理以“件”为单位进行装订、分类、排列等操作。"},
+            {id:8,subject:"档案工作实务",type:"单选",score:1,title:"档案库房的标准温度范围是（）",options:{A:"14℃~24℃",B:"10℃~20℃",C:"18℃~28℃",D:"5℃~15℃"},answer:["A"],analysis:"大纲规定，档案库房温度应控制在14℃~24℃，相对湿度45%~60%。"},
+            {id:9,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"明确电子档案与传统载体档案具有同等效力的法律依据是（）",options:{A:"《电子签名法》",B:"2020年修订的《档案法》",C:"《机关档案管理规定》",D:"《数字档案资源共享服务平台建设规范》"},answer:["B"],analysis:"2020年《档案法》第三十七条明确电子档案与传统载体档案具有同等效力，可作为凭证使用。"},
+            {id:10,subject:"档案信息资源的开发利用",type:"单选",score:1,title:"县级以上各级档案馆的档案向社会开放的期限为自形成之日起满（）",options:{A:"15年",B:"20年",C:"25年",D:"30年"},answer:["C"],analysis:"《档案法》第二十七条规定，档案自形成之日起满二十五年向社会开放。"},
+{id:11,subject:"档案工作实务",type:"单选",score:1,title:"档案整理工作的核心原则是（）",options:{A:"来源原则",B:"事由原则",C:"时间原则",D:"内容原则"},answer:["A"],analysis:"大纲指出，来源原则是档案整理的核心原则，要求按档案形成来源和形成机关进行整理。"},
+    {id:12,subject:"档案学",type:"单选",score:1,title:"档案学的三大基础理论不包括（）",options:{A:"来源原则",B:"文件生命周期理论",C:"档案价值理论",D:"档案利用理论"},answer:["D"],analysis:"档案学三大基础理论为来源原则、文件生命周期理论、档案价值理论，利用理论属于应用层面。"},
+    {id:13,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"保障电子档案真实性的核心技术手段是（）",options:{A:"文件格式标准化",B:"元数据完整采集",C:"数字签名",D:"定期备份"},answer:["C"],analysis:"大纲明确，数字签名是保障电子档案真实性的法定核心技术手段。"},
+    {id:14,subject:"档案信息化建设",type:"单选",score:1,title:"纸质档案数字化扫描的最低分辨率要求是（）",options:{A:"200dpi",B:"300dpi",C:"400dpi",D:"500dpi"},answer:["A"],analysis:"档案数字化标准规定，纸质档案扫描分辨率应不小于200dpi。"},
+    {id:15,subject:"档案工作实务",type:"单选",score:1,title:"人事档案的转递方式必须采用（）",options:{A:"个人自带",B:"机要通信",C:"普通快递",D:"电子邮件传输"},answer:["B"],analysis:"大纲要求，人事档案严禁个人自带，必须通过机要通信方式转递。"},
+    {id:16,subject:"外国文件与档案管理",type:"单选",score:1,title:"国际档案理事会（ICA）成立于哪一年（）",options:{A:"1946年",B:"1950年",C:"1964年",D:"1972年"},answer:["B"],analysis:"国际档案理事会于1950年在法国巴黎成立，是全球档案领域重要国际组织。"},
+    {id:17,subject:"档案事业概论",type:"单选",score:1,title:"档案工作“收集、整理、保管、利用”八字方针的最终目的是（）",options:{A:"收集",B:"整理",C:"保管",D:"利用"},answer:["D"],analysis:"八字方针中，收集是起点，整理是基础，保管是保障，利用是根本目的。"},
+    {id:18,subject:"档案工作实务",type:"单选",score:1,title:"会计记账凭证的法定保管期限为（）",options:{A:"10年",B:"20年",C:"30年",D:"永久"},answer:["C"],analysis:"会计档案管理规定，会计凭证、会计账簿保管期限为30年。"},
+    {id:19,subject:"档案编研",type:"单选",score:1,title:"大事记编写的核心要求是（）",options:{A:"内容全面详细",B:"严格遵循时间顺序",C:"语言生动形象",D:"分析深入透彻"},answer:["B"],analysis:"大纲规定，大事记必须按照年月日时间顺序编写，准确记录事件发生过程。"},
+    {id:20,subject:"档案事业概论",type:"单选",score:1,title:"档案价值实现的根本动力是（）",options:{A:"社会利用需求",B:"规范的管理体系",C:"长期保存条件",D:"先进的技术手段"},answer:["A"],analysis:"档案价值是主体需求与客体属性的统一，社会利用需求是价值实现的根本动力。"},
+    {id:21,subject:"档案事业概论",type:"单选",score:1,title:"“档案”一词最早出现于我国哪个朝代（）",options:{A:"唐代",B:"宋代",C:"明代",D:"清代"},answer:["D"],analysis:"大纲明确，“档案”一词始见于《清太宗皇帝实录》崇德三年（1638年）。"},
+    {id:22,subject:"档案工作实务",type:"单选",score:1,title:"档案鉴定工作的核心是判定档案的（）",options:{A:"完整性",B:"真实性",C:"保存价值",D:"系统性"},answer:["C"],analysis:"档案鉴定的核心任务是判定档案的保存价值，确定保管期限或销毁意见。"},
+    {id:23,subject:"档案法治建设",type:"单选",score:1,title:"档案行政处罚中，对个人的罚款额度上限为（）",options:{A:"3000元",B:"5000元",C:"10000元",D:"20000元"},answer:["B"],analysis:"《档案法实施办法》规定，对个人的档案行政处罚罚款额度为500元以上5000元以下。"},
+    {id:24,subject:"档案事业概论",type:"单选",score:1,title:"我国档案事业管理体制的类型是（）",options:{A:"集中式",B:"分散式",C:"混合式",D:"独立式"},answer:["A"],analysis:"大纲明确，我国档案事业管理体制属于集中式，实行统一领导、分级管理。"},
+    {id:25,subject:"档案工作实务",type:"单选",score:1,title:"科技档案的最显著特点是（）",options:{A:"通用性",B:"成套性",C:"多样性",D:"保密性"},answer:["B"],analysis:"科技档案具有专业性、成套性、现实性等特点，其中成套性是最显著特征。"},
+    {id:26,subject:"档案信息化建设",type:"单选",score:1,title:"数字档案馆建设的核心是（）",options:{A:"硬件设施建设",B:"数字档案资源建设",C:"网络平台建设",D:"安全保障体系建设"},answer:["B"],analysis:"数字档案馆建设以数字档案资源建设为核心，包括存量档案数字化和增量档案电子化。"},
+    {id:27,subject:"档案事业概论",type:"单选",score:1,title:"档案机构中，负责主管全国档案工作的是（）",options:{A:"中央档案馆",B:"国家档案局",C:"国务院办公厅",D:"文化部"},answer:["B"],analysis:"国家档案主管部门（国家档案局）主管全国档案工作，统筹规划、组织协调全国档案事业。"},
+    {id:28,subject:"档案工作实务",type:"单选",score:1,title:"档案库房“八防”措施不包括（）",options:{A:"防火",B:"防盗",C:"防鼠",D:"防复制"},answer:["D"],analysis:"档案库房“八防”为防火、防水、防潮、防霉、防虫、防光、防尘、防盗，无防复制。"},
+    {id:29,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件归档时必须同步归档的是（）",options:{A:"文件起草说明",B:"元数据",C:"审批流程截图",D:"相关会议纪要"},answer:["B"],analysis:"电子文件归档要求元数据与电子文件一并收集、归档，元数据是电子档案管理的核心要素。"},
+    {id:30,subject:"档案学",type:"单选",score:1,title:"文件生命周期理论最早由哪位学者提出（）",options:{A:"谢伦伯格",B:"菲利普·布鲁克斯",C:"詹金逊",D:"迈斯奈尔"},answer:["B"],analysis:"1940年美国档案学者菲利普·布鲁克斯首次提出文件生命周期理论概念。"},
+    {id:31,subject:"档案事业概论",type:"单选",score:1,title:"中华人民共和国成立前形成的档案称为（）",options:{A:"古代档案",B:"近代档案",C:"历史档案",D:"旧政权档案"},answer:["C"],analysis:"大纲规定，以中华人民共和国成立为界，成立前形成的档案为历史档案，成立后为现行档案。"},
+    {id:32,subject:"档案工作实务",type:"单选",score:1,title:"全宗的构成者称为（）",options:{A:"立档单位",B:"形成单位",C:"保管单位",D:"管理单位"},answer:["A"],analysis:"立档单位（全宗构成者）是指形成全宗的单位或个人，需具备独立行使职权、独立核算等条件。"},
+    {id:33,subject:"档案法治建设",type:"单选",score:1,title:"档案行政复议的申请期限为自知道具体行政行为之日起（）",options:{A:"15日内",B:"30日内",C:"60日内",D:"90日内"},answer:["C"],analysis:"根据《行政复议法》，档案行政复议申请期限为知道具体行政行为之日起60日内。"},
+    {id:34,subject:"档案工作实务",type:"单选",score:1,title:"档案统计工作的基本要求不包括（）",options:{A:"准确性",B:"科学性",C:"时效性",D:"主观性"},answer:["D"],analysis:"档案统计要求准确、科学、及时，主观性不符合统计工作原则。"},
+    {id:35,subject:"档案信息化建设",type:"单选",score:1,title:"档案信息系统安全等级保护中，非涉密档案信息系统的最高等级是（）",options:{A:"指导保护级",B:"监督保护级",C:"强制保护级",D:"专控保护级"},answer:["D"],analysis:"非涉密档案信息系统安全等级分为五级，最高为专控保护级。"},
+    {id:36,subject:"档案事业概论",type:"单选",score:1,title:"档案的一般属性不包括（）",options:{A:"信息性",B:"知识性",C:"阶级性",D:"文化性"},answer:["C"],analysis:"档案的一般属性包括信息性、知识性、文化性、社会性，阶级性不是普遍属性。"},
+    {id:37,subject:"档案工作实务",type:"单选",score:1,title:"归档文件整理中，“件”的划分不包括以下哪种情况（）",options:{A:"单份文件",B:"附件与正文为一件",C:"请示与批复为一件",D:"不同年度文件为一件"},answer:["D"],analysis:"归档文件“件”的划分要求不同年度文件一般分开，特殊情况除外。"},
+    {id:38,subject:"外国文件与档案管理",type:"单选",score:1,title:"美国档案学者谢伦伯格提出的档案价值理论是（）",options:{A:"年龄鉴定论",B:"双重价值论",C:"职能鉴定论",D:"宏观鉴定论"},answer:["B"],analysis:"谢伦伯格提出档案第一价值（对形成者价值）和第二价值（对社会利用者价值）的双重价值论。"},
+    {id:39,subject:"档案工作实务",type:"单选",score:1,title:"会计档案中，财务会计报告的保管期限为（）",options:{A:"10年",B:"30年",C:"永久",D:"视情况而定"},answer:["C"],analysis:"会计档案管理规定，财务会计报告（年度报告）需永久保管。"},
+    {id:40,subject:"档案信息化建设",type:"单选",score:1,title:"数字档案资源长期保存的常用格式不包括（）",options:{A:"TIFF",B:"JPEG2000",C:"PDF/A",D:"JPG"},answer:["D"],analysis:"JPG格式压缩比高，不适合长期保存，TIFF、JPEG2000、PDF/A为长期保存标准格式。"},
+    {id:41,subject:"档案事业概论",type:"单选",score:1,title:"我国档案事业萌芽于哪个时期（）",options:{A:"20世纪20年代",B:"20世纪30年代",C:"新中国成立后",D:"改革开放后"},answer:["B"],analysis:"大纲指出，我国档案事业萌芽于20世纪30年代，国民党政府“行政效率运动”推动了近代档案事业发展。"},
+    {id:42,subject:"档案工作实务",type:"单选",score:1,title:"档案保管中，对受损档案进行修复的核心原则是（）",options:{A:"恢复原貌",B:"简化处理",C:"批量处理",D:"快速处理"},answer:["A"],analysis:"档案修复的核心原则是最大限度恢复档案原有特征，保持其历史原貌。"},
+    {id:43,subject:"档案法治建设",type:"单选",score:1,title:"档案行政处罚的简易程序适用于哪种处罚类型（）",options:{A:"警告",B:"罚款",C:"没收违法所得",D:"责令整改"},answer:["A"],analysis:"档案行政处罚简易程序仅适用于警告，罚款和没收违法所得需适用一般程序。"},
+    {id:44,subject:"档案学",type:"单选",score:1,title:"加拿大档案学者特里·库克提出的档案学范式不包括（）",options:{A:"证据范式",B:"记忆范式",C:"技术范式",D:"社会范式"},answer:["C"],analysis:"特里·库克提出证据、记忆、认同、社会四个档案学范式。"},
+    {id:45,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案移交的法定时间要求是自形成之日起（）",options:{A:"3年内",B:"5年内",C:"10年内",D:"15年内"},answer:["B"],analysis:"电子档案一般应自形成之日起5年内向同级国家综合档案馆移交。"},
+    {id:46,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的服务性体现在（）",options:{A:"为政治服务",B:"为经济建设服务",C:"为社会各方面服务",D:"为文化建设服务"},answer:["C"],analysis:"档案工作的服务性是全方位的，为社会各方面提供利用服务。"},
+    {id:47,subject:"档案工作实务",type:"单选",score:1,title:"档案检索工具中，最基础、最常用的是（）",options:{A:"案卷目录",B:"全宗指南",C:"索引",D:"档案馆指南"},answer:["A"],analysis:"案卷目录和归档文件目录是档案检索最基础、最常用的工具。"},
+    {id:48,subject:"档案信息化建设",type:"单选",score:1,title:"档案网络建设应实行的网络隔离原则是（）",options:{A:"两网隔离",B:"三网隔离",C:"四网隔离",D:"无隔离"},answer:["B"],analysis:"档案网络建设需实行内部网、政务网、公众网三网隔离，确保信息安全。"},
+    {id:49,subject:"档案事业概论",type:"单选",score:1,title:"档案与图书的根本区别在于（）",options:{A:"载体不同",B:"形成方式不同",C:"原始记录性",D:"内容不同"},answer:["C"],analysis:"档案具有原始记录性，图书是事后编写的知识载体，这是二者根本区别。"},
+    {id:50,subject:"档案工作实务",type:"单选",score:1,title:"特殊载体档案不包括（）",options:{A:"照片档案",B:"纸质档案",C:"磁性载体档案",D:"印章档案"},answer:["B"],analysis:"特殊载体档案指除纸质以外的载体档案，如照片、磁性载体、印章等。"},
+    {id:51,subject:"档案法治建设",type:"单选",score:1,title:"《档案法》规定，档案违法行为的法律责任不包括（）",options:{A:"行政责任",B:"民事责任",C:"刑事责任",D:"纪律责任"},answer:["D"],analysis:"档案违法行为需承担行政责任、民事责任或刑事责任，纪律责任不属于法律责任范畴。"},
+    {id:52,subject:"档案学",type:"单选",score:1,title:"来源原则正式形成的标志是（）",options:{A:"法国内政部14号通令",B:"普鲁士“登记室原则”",C:"荷兰《档案的整理与编目手册》",D:"布鲁塞尔国际会议决议"},answer:["B"],analysis:"1881年普鲁士提出“登记室原则”，是来源原则正式形成的标志。"},
+    {id:53,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案“四性检测”不包括（）",options:{A:"真实性检测",B:"完整性检测",C:"可用性检测",D:"美观性检测"},answer:["D"],analysis:"电子档案“四性”指真实性、完整性、可用性、安全性，无美观性检测。"},
+    {id:54,subject:"档案事业概论",type:"单选",score:1,title:"我国国家档案局成立于哪一年（）",options:{A:"1949年",B:"1954年",C:"1956年",D:"1988年"},answer:["B"],analysis:"1954年11月8日，第一届全国人大常委会第二次会议批准设立国家档案局。"},
+    {id:55,subject:"档案工作实务",type:"单选",score:1,title:"档案整理中，全宗内档案分类的第一层次一般采用（）",options:{A:"年度分类法",B:"组织机构分类法",C:"问题分类法",D:"门类分类法"},answer:["D"],analysis:"机关全宗分类第一层次一般采用门类分类法，分为文书类、科技类等。"},
+    {id:56,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字化加工中，图像处理的核心要求是（）",options:{A:"美化图像",B:"保持档案原貌",C:"提高清晰度",D:"缩小文件体积"},answer:["B"],analysis:"档案数字化图像处理需保持档案原貌，不得随意修改内容。"},
+    {id:57,subject:"档案事业概论",type:"单选",score:1,title:"档案的文化性体现在（）",options:{A:"记录历史文化",B:"传播知识",C:"提供凭证",D:"服务决策"},answer:["A"],analysis:"档案记录国家和民族的历史、文化、传统等，是文化传承的重要载体。"},
+    {id:58,subject:"档案工作实务",type:"单选",score:1,title:"档案利用效果登记的核心目的是（）",options:{A:"统计利用人次",B:"分析利用价值",C:"考核工作绩效",D:"防范利用风险"},answer:["B"],analysis:"档案利用效果登记用于分析档案的实际利用价值和社会效益。"},
+    {id:59,subject:"外国文件与档案管理",type:"单选",score:1,title:"法国国立文献学院成立于哪一年（）",options:{A:"1821年",B:"1854年",C:"1894年",D:"1930年"},answer:["A"],analysis:"1821年法国建立国立文献学院，是西方最早的档案高等教育机构。"},
+    {id:60,subject:"档案学",type:"单选",score:1,title:"文件连续体理论的提出者是（）",options:{A:"谢伦伯格",B:"特里·库克",C:"弗兰克·阿普沃德",D:"迈斯奈尔"},answer:["C"],analysis:"澳大利亚档案学者弗兰克·阿普沃德提出文件连续体理论。"},
+    {id:61,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的政治性主要体现在（）",options:{A:"为党和国家工作服务",B:"维护国家安全",C:"保守国家秘密",D:"以上都是"},answer:["D"],analysis:"档案工作的政治性体现在为党和国家工作服务、维护国家安全、保守国家秘密等方面。"},
+    {id:62,subject:"档案工作实务",type:"单选",score:1,title:"科技档案分类的核心原则是（）",options:{A:"项目分类法",B:"型号分类法",C:"专业分类法",D:"功能分类法"},answer:["A"],analysis:"科技档案一般按项目、型号等进行分类，项目分类法是核心原则。"},
+    {id:63,subject:"档案法治建设",type:"单选",score:1,title:"档案行政许可的实施主体是（）",options:{A:"档案主管部门",B:"档案馆",C:"档案学会",D:"档案服务机构"},answer:["A"],analysis:"档案行政许可的实施主体为县级以上档案主管部门。"},
+    {id:64,subject:"档案信息化建设",type:"单选",score:1,title:"数字档案馆系统设计的参考模型是（）",options:{A:"OAIS模型",B:"ISO模型",C:"TCP/IP模型",D:"OSI模型"},answer:["A"],analysis:"开放档案信息系统参考模型（OAIS）是数字档案馆系统设计的核心参考模型。"},
+    {id:65,subject:"档案事业概论",type:"单选",score:1,title:"档案与资料的区别在于（）",options:{A:"来源不同",B:"载体不同",C:"记录方式不同",D:"存储方式不同"},answer:["A"],analysis:"档案是直接形成的原始记录，资料是事后收集汇编的材料，来源不同是核心区别。"},
+    {id:66,subject:"档案工作实务",type:"单选",score:1,title:"档案销毁的必经程序是（）",options:{A:"鉴定审核",B:"直接销毁",C:"随意处置",D:"公开销毁"},answer:["A"],analysis:"档案销毁需经鉴定小组审核、上级批准等程序，严禁直接销毁。"},
+    {id:67,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件归档格式中，版式文件推荐采用（）",options:{A:"DOC格式",B:"PDF/A格式",C:"XLS格式",D:"PPT格式"},answer:["B"],analysis:"电子文件归档版式文件推荐采用PDF/A格式，确保长期可读。"},
+    {id:68,subject:"档案学",type:"单选",score:1,title:"我国档案学产生于（）",options:{A:"20世纪20年代",B:"20世纪30年代",C:"20世纪50年代",D:"20世纪80年代"},answer:["B"],analysis:"我国档案学始于20世纪20-30年代，受“行政效率运动”等因素推动。"},
+    {id:69,subject:"档案事业概论",type:"单选",score:1,title:"档案事业的核心组成部分是（）",options:{A:"档案业务管理工作",B:"档案行政管理工作",C:"档案法治工作",D:"档案教育工作"},answer:["A"],analysis:"档案业务管理工作（档案馆、室工作）是档案事业的核心组成部分。"},
+    {id:70,subject:"档案工作实务",type:"单选",score:1,title:"档案著录的必要项目不包括（）",options:{A:"正题名",B:"责任者",C:"关键词",D:"形成地点"},answer:["D"],analysis:"档案著录必要项目包括正题名、责任者、时间项、分类号、档号等，形成地点为选择项目。"},
+    {id:71,subject:"档案法治建设",type:"单选",score:1,title:"档案行政执法的基本原则不包括（）",options:{A:"合法原则",B:"合理原则",C:"效率原则",D:"自愿原则"},answer:["D"],analysis:"档案行政执法遵循合法、依据充分、合理、效率、接受监督原则，无自愿原则。"},
+    {id:72,subject:"档案信息化建设",type:"单选",score:1,title:"档案信息安全的核心要素不包括（）",options:{A:"保密性",B:"完整性",C:"可用性",D:"公开性"},answer:["D"],analysis:"档案信息安全核心要素为保密性、完整性、可用性、可控性、不可抵赖性。"},
+    {id:73,subject:"档案事业概论",type:"单选",score:1,title:"档案工作现代化的核心是（）",options:{A:"技术设备现代化",B:"管理理念现代化",C:"人员专业化",D:"标准化建设"},answer:["A"],analysis:"档案工作现代化狭义上指技术设备现代化，包括资源数字化、存储海量化等。"},
+    {id:74,subject:"档案工作实务",type:"单选",score:1,title:"人事档案的主要内容不包括（）",options:{A:"履历材料",B:"考核鉴定材料",C:"个人爱好材料",D:"工资材料"},answer:["C"],analysis:"人事档案主要包括履历、考核鉴定、学历学位、工资、奖惩等材料，个人爱好材料不纳入。"},
+    {id:75,subject:"外国文件与档案管理",type:"单选",score:1,title:"英国公共档案馆成立于哪一年（）",options:{A:"1838年",B:"1854年",C:"1894年",D:"1934年"},answer:["A"],analysis:"英国公共档案馆成立于1838年，是近代档案馆的重要代表。"},
+    {id:76,subject:"档案学",type:"单选",score:1,title:"档案鉴定理论发展的第四阶段是（）",options:{A:"传统鉴定理论",B:"双重价值鉴定理论",C:"宏观鉴定理论",D:"电子文件鉴定理论"},answer:["D"],analysis:"档案鉴定理论经历传统、双重价值、宏观、电子文件鉴定四个阶段。"},
+    {id:77,subject:"档案事业概论",type:"单选",score:1,title:"档案的信息性体现在（）",options:{A:"具有中介性",B:"可传输性",C:"可分享性",D:"以上都是"},answer:["D"],analysis:"档案作为信息载体，具有中介性、可传输性、可分享性等信息属性。"},
+    {id:78,subject:"档案工作实务",type:"单选",score:1,title:"档案编研成果中，最基本的形式是（）",options:{A:"档案文献汇编",B:"档案参考资料",C:"档案展览",D:"档案专刊"},answer:["A"],analysis:"档案文献汇编是档案编研最基本的形式，保持档案原文原貌。"},
+    {id:79,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案备份的最低套数要求是（）",options:{A:"1套",B:"2套",C:"3套",D:"4套"},answer:["C"],analysis:"电子档案备份应存储一式3套，一套封存保管，一套供查阅，一套异地保存。"},
+    {id:80,subject:"档案事业概论",type:"单选",score:1,title:"档案工作标准化的核心是（）",options:{A:"术语标准化",B:"流程标准化",C:"格式标准化",D:"管理标准化"},answer:["A"],analysis:"档案工作标准化核心是流程标准化，确保各项工作有统一规范的操作流程。"},
+    {id:81,subject:"档案事业概论",type:"单选",score:1,title:"我国档案教育始于哪一年（）",options:{A:"1934年",B:"1951年",C:"1952年",D:"1988年"},answer:["A"],analysis:"1934年私立武昌文华图书馆专科学校设立档案管理特种教席，开创我国档案教育先河。"},
+    {id:82,subject:"档案工作实务",type:"单选",score:1,title:"档案保管中，库房相对湿度的标准范围是（）",options:{A:"30%~50%",B:"45%~60%",C:"50%~70%",D:"60%~80%"},answer:["B"],analysis:"档案库房相对湿度应控制在45%~60%，防止档案霉变或干燥破损。"},
+    {id:83,subject:"档案法治建设",type:"单选",score:1,title:"《浙江省实施〈档案法〉办法》属于（）",options:{A:"法律",B:"行政法规",C:"地方性法规",D:"部门规章"},answer:["C"],analysis:"省级人大常委会制定的实施办法属于地方性法规。"},
+    {id:84,subject:"档案学",type:"单选",score:1,title:"来源原则的核心是（）",options:{A:"尊重来源",B:"尊重全宗完整性",C:"尊重原始整理体系",D:"以上都是"},answer:["D"],analysis:"来源原则包括尊重来源、尊重全宗完整性、尊重全宗内原始整理体系三项核心内容。"},
+    {id:85,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的管理性体现在（）",options:{A:"有专门的管理机构",B:"有科学的管理方法",C:"有规范的管理制度",D:"以上都是"},answer:["D"],analysis:"档案工作是专门的管理业务，具有专门机构、科学方法、规范制度等管理性特征。"},
+    {id:86,subject:"档案工作实务",type:"单选",score:1,title:"行政处罚案件档案整理的核心要求是（）",options:{A:"按时间顺序",B:"按重要程度",C:"按办案流程",D:"按文件类型"},answer:["B"],analysis:"行政处罚案件档案卷内文件按重要程度排列，结论性材料在前，印证性材料在后。"},
+    {id:87,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件实时归档的适用场景是（）",options:{A:"重要电子公文",B:"普通办公文件",C:"临时文件",D:"草稿文件"},answer:["A"],analysis:"实时归档适用于重要电子文件，确保及时保存，避免丢失。"},
+    {id:88,subject:"档案信息化建设",type:"单选",score:1,title:"档案服务器的核心性能要求不包括（）",options:{A:"高运算速度",B:"高可靠性",C:"高存储容量",D:"高外观设计"},answer:["D"],analysis:"档案服务器需具备高运算速度、高可靠性、高存储容量等性能，外观设计非核心要求。"},
+    {id:89,subject:"档案事业概论",type:"单选",score:1,title:"档案与文物的区别在于（）",options:{A:"产生的主观意志不同",B:"载体不同",C:"形成时间不同",D:"保存地点不同"},answer:["A"],analysis:"档案是社会活动中直接形成的记录，文物是历史遗存的实物，产生的主观意志不同。"},
+    {id:90,subject:"档案工作实务",type:"单选",score:1,title:"档案检索的查全率是指（）",options:{A:"检索出的相关档案数量与全部相关档案数量的比率",B:"检索出的相关档案数量与检索出的全部档案数量的比率",C:"检索出的无关档案数量与检索出的全部档案数量的比率",D:"以上都不是"},answer:["A"],analysis:"查全率是衡量检索全面性的指标，即相关档案被检索出的比例。"},
+    {id:91,subject:"档案法治建设",type:"单选",score:1,title:"档案行政诉讼的管辖法院是（）",options:{A:"档案主管部门所在地法院",B:"原告所在地法院",C:"被告所在地法院",D:"不动产所在地法院"},answer:["C"],analysis:"行政诉讼一般由被告所在地人民法院管辖。"},
+    {id:92,subject:"档案学",type:"单选",score:1,title:"文件生命周期理论将文件运动分为（）",options:{A:"两个阶段",B:"三个阶段",C:"四个阶段",D:"五个阶段"},answer:["B"],analysis:"罗吉尔·艾利斯提出文件运动“三阶段论”，是文件生命周期理论的核心框架。"},
+    {id:93,subject:"档案事业概论",type:"单选",score:1,title:"档案事业管理的根本手段是（）",options:{A:"法律手段",B:"行政手段",C:"经济手段",D:"教育手段"},answer:["A"],analysis:"档案事业管理以法律手段为根本，行政手段为基本，经济手段为补充。"},
+    {id:94,subject:"档案工作实务",type:"单选",score:1,title:"照片档案的组成部分不包括（）",options:{A:"底片",B:"照片",C:"说明",D:"拍摄设备"},answer:["D"],analysis:"照片档案包括底片、照片和说明三部分，拍摄设备不属于档案组成。"},
+    {id:95,subject:"外国文件与档案管理",type:"单选",score:1,title:"美国国家档案馆成立于哪一年（）",options:{A:"1926年",B:"1934年",C:"1946年",D:"1950年"},answer:["B"],analysis:"美国国家档案馆成立于1934年，是美国档案事业的核心机构。"},
+    {id:96,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字化前处理的核心工作是（）",options:{A:"档案整理",B:"档案扫描",C:"档案修复",D:"档案著录"},answer:["A"],analysis:"数字化前处理包括档案整理、去污、修复等，核心是档案整理，确保扫描顺利进行。"},
+    {id:97,subject:"档案事业概论",type:"单选",score:1,title:"档案的社会性体现在（）",options:{A:"是社会活动的产物",B:"为社会活动服务",C:"具有社会记忆功能",D:"以上都是"},answer:["D"],analysis:"档案是社会活动的产物，为社会活动服务，承载社会记忆，具有鲜明社会性。"},
+    {id:98,subject:"档案工作实务",type:"单选",score:1,title:"档案统计的核心内容是（）",options:{A:"档案数量统计",B:"档案利用统计",C:"档案管理情况统计",D:"以上都是"},answer:["D"],analysis:"档案统计包括数量、利用、管理情况等多方面核心内容。"},
+    {id:99,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案元Data的核心作用是（）",options:{A:"描述档案特征",B:"保障档案安全",C:"提高检索速度",D:"简化管理流程"},answer:["A"],analysis:"元数据的核心作用是全面描述电子档案的内容、背景、结构等特征。"},
+    {id:100,subject:"档案学",type:"单选",score:1,title:"我国档案学完善与繁荣发展阶段始于（）",options:{A:"20世纪50年代",B:"20世纪70年代末",C:"20世纪90年代",D:"21世纪初"},answer:["B"],analysis:"20世纪70年代末以来，我国档案学进入完善与繁荣发展阶段。"},
+    // 单选101-300题（按大纲知识点均衡分布）
+    {id:101,subject:"档案事业概论",type:"单选",score:1,title:"档案起源的初始形态是（）",options:{A:"文字记录",B:"原始记事",C:"国家公文",D:"甲骨文书"},answer:["B"],analysis:"大纲指出，原始社会的结绳、刻契等原始记事是档案的萌芽，即初始形态。"},
+    {id:102,subject:"档案工作实务",type:"单选",score:1,title:"档案收集工作的首要要求是（）",options:{A:"完整性",B:"准确性",C:"及时性",D:"系统性"},answer:["A"],analysis:"档案收集的首要要求是确保档案的完整，不遗漏重要文件。"},
+    {id:103,subject:"档案法治建设",type:"单选",score:1,title:"档案行政救济的主要途径是（）",options:{A:"行政复议和行政诉讼",B:"行政调解和行政仲裁",C:"信访和申诉",D:"批评和建议"},answer:["A"],analysis:"档案行政救济的主要途径为行政复议和行政诉讼。"},
+    {id:104,subject:"档案信息化建设",type:"单选",score:1,title:"数字档案资源共享服务平台的核心功能是（）",options:{A:"资源存储",B:"资源检索",C:"资源共享",D:"资源备份"},answer:["C"],analysis:"共享服务平台的核心功能是实现数字档案资源跨区域、跨部门共享利用。"},
+    {id:105,subject:"档案事业概论",type:"单选",score:1,title:"档案工作标准化的原则不包括（）",options:{A:"统一性原则",B:"择优原则",C:"适时性原则",D:"灵活性原则"},answer:["D"],analysis:"档案工作标准化原则包括统一性、择优、适时性、继承性原则，无灵活性原则。"},
+    {id:106,subject:"档案工作实务",type:"单选",score:1,title:"档案整理中，档号编制的首要原则是（）",options:{A:"唯一性",B:"合理性",C:"稳定性",D:"简单性"},answer:["A"],analysis:"档号编制必须遵循唯一性原则，确保每个档案实体有唯一标识。"},
+    {id:107,subject:"外国文件与档案管理",type:"单选",score:1,title:"俄罗斯档案事业管理体制属于（）",options:{A:"集中式",B:"分散式",C:"混合式",D:"独立式"},answer:["A"],analysis:"俄罗斯属于集中式档案事业管理体制，受中央档案机构领导。"},
+    {id:108,subject:"档案学",type:"单选",score:1,title:"档案学研究的对象是（）",options:{A:"档案现象及其本质和规律",B:"档案管理方法",C:"档案利用服务",D:"档案信息化技术"},answer:["A"],analysis:"档案学的研究对象是档案现象及其本质和规律。"},
+    {id:109,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件定期归档的周期一般为（）",options:{A:"每月",B:"每季度",C:"每半年",D:"每年"},answer:["D"],analysis:"电子文件定期归档一般按年度进行，每年归档一次。"},
+    {id:110,subject:"档案事业概论",type:"单选",score:1,title:"档案事业的宗旨是（）",options:{A:"管理档案资源",B:"为国家和社会服务",C:"保存历史记忆",D:"开展学术研究"},answer:["B"],analysis:"档案事业以管理并开发利用档案信息资源为手段，为国家各项事业和社会各界服务为宗旨。"},
+    {id:111,subject:"档案工作实务",type:"单选",score:1,title:"档案保管中，防火的核心措施是（）",options:{A:"安装灭火器",B:"禁止明火",C:"定期检查",D:"以上都是"},answer:["D"],analysis:"档案库房防火需采取安装灭火设备、禁止明火、定期检查等综合措施。"},
+    {id:112,subject:"档案法治建设",type:"单选",score:1,title:"档案立法的广义概念是指（）",options:{A:"国家最高权力机关制定档案法律",B:"各级国家机关制定档案规范性文件",C:"档案主管部门制定规章",D:"地方人大制定地方法规"},answer:["B"],analysis:"广义档案立法指各级国家权力机关和行政机关制定、修改、废止档案规范性文件的活动。"},
+    {id:113,subject:"档案信息化建设",type:"单选",score:1,title:"档案网络安全设备不包括（）",options:{A:"防火墙",B:"入侵检测系统",C:"扫描仪",D:"漏洞扫描系统"},answer:["C"],analysis:"扫描仪是数字化加工设备，不属于网络安全设备。"},
+    {id:114,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的文化性不体现在（）",options:{A:"传承历史文化",B:"开展文化教育",C:"提供经济数据",D:"保护文化遗产"},answer:["C"],analysis:"提供经济数据体现的是档案的经济价值，而非文化性。"},
+    {id:115,subject:"档案工作实务",type:"单选",score:1,title:"档案编研选题的首要依据是（）",options:{A:"社会需要",B:"档案基础",C:"编辑力量",D:"上级要求"},answer:["A"],analysis:"档案编研选题首要依据社会需要，满足实际利用需求。"},
+    {id:116,subject:"外国文件与档案管理",type:"单选",score:1,title:"德国档案学家迈斯奈尔提出的鉴定理论是（）",options:{A:"双重价值论",B:"年龄鉴定论",C:"职能鉴定论",D:"宏观鉴定论"},answer:["B"],analysis:"迈斯奈尔提出“高龄案卷应当受到尊重”的年龄鉴定论。"},
+    {id:117,subject:"档案学",type:"单选",score:1,title:"档案学与历史学的关系是（）",options:{A:"从属关系",B:"交叉关系",C:"无关关系",D:"等同关系"},answer:["B"],analysis:"档案学与历史学相互交叉，档案是历史研究的重要资料，历史学为档案学提供理论指导。"},
+    {id:118,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案长久保存系统又称（）",options:{A:"数字档案室系统",B:"数字档案馆系统",C:"电子文件管理系统",D:"档案信息系统"},answer:["B"],analysis:"电子档案长久保存系统即数字档案馆系统，负责电子档案的长期保存和利用。"},
+    {id:119,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的统一性原则体现在（）",options:{A:"统一制度",B:"统一标准",C:"统一管理",D:"以上都是"},answer:["D"],analysis:"档案工作统一性原则包括统一制度、统一标准、统一管理等方面。"},
+    {id:120,subject:"档案工作实务",type:"单选",score:1,title:"档案利用的主要方式不包括（）",options:{A:"借阅",B:"复制",C:"销毁",D:"咨询"},answer:["C"],analysis:"销毁是档案处置方式，不是利用方式。"},
+    {id:121,subject:"档案法治建设",type:"单选",score:1,title:"档案违法行为中，擅自销毁档案的处罚不包括（）",options:{A:"警告",B:"罚款",C:"没收违法所得",D:"追究刑事责任"},answer:["C"],analysis:"擅自销毁档案的处罚包括警告、罚款，情节严重的追究刑事责任，无没收违法所得。"},
+    {id:122,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字化成果的验收标准是（）",options:{A:"合格率100%",B:"合格率95%",C:"合格率90%",D:"合格率85%"},answer:["A"],analysis:"档案数字化成果中，计算机自动检验项目合格率应为100%。"},
+    {id:123,subject:"档案事业概论",type:"单选",score:1,title:"档案与文件的关系是（）",options:{A:"同一事物的不同阶段",B:"完全不同的事物",C:"包含与被包含关系",D:"交叉关系"},answer:["A"],analysis:"档案和现行文件是同一事物的两个不同阶段，文件处理完毕后转化为档案。"},
+    {id:124,subject:"档案工作实务",type:"单选",score:1,title:"档案保管中，防光的核心措施是（）",options:{A:"安装窗帘",B:"使用防光材料",C:"避免阳光直射",D:"以上都是"},answer:["D"],analysis:"档案防光需采取安装窗帘、使用防光材料、避免阳光直射等措施。"},
+    {id:125,subject:"外国文件与档案管理",type:"单选",score:1,title:"日本档案事业管理体制属于（）",options:{A:"集中式",B:"分散式",C:"混合式",D:"独立式"},answer:["B"],analysis:"日本属于分散式档案事业管理体制，无统一的行政指挥中心。"},
+    {id:126,subject:"档案学",type:"单选",score:1,title:"档案学的应用理论不包括（）",options:{A:"档案管理学",B:"科技档案管理学",C:"档案学原理",D:"电子文件管理"},answer:["C"],analysis:"档案学原理属于基础理论，应用理论包括档案管理学、科技档案管理学等。"},
+    {id:127,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件的逻辑结构是指（）",options:{A:"文件的存储方式",B:"文件内容的组织方式",C:"文件的物理位置",D:"文件的格式标准"},answer:["B"],analysis:"电子文件逻辑结构指内容信息的组织方式，物理结构指存储方式。"},
+    {id:128,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的效益性体现在（）",options:{A:"经济效益",B:"社会效益",C:"文化效益",D:"以上都是"},answer:["D"],analysis:"档案工作具有经济、社会、文化等多方面效益。"},
+    {id:129,subject:"档案工作实务",type:"单选",score:1,title:"档案编研材料加工的核心原则是（）",options:{A:"存真原则",B:"简化原则",C:"美化原则",D:"创新原则"},answer:["A"],analysis:"档案编研材料加工必须坚持存真原则，保持档案原文原貌。"},
+    {id:130,subject:"档案法治建设",type:"单选",score:1,title:"《档案法实施办法》的制定主体是（）",options:{A:"全国人大常委会",B:"国务院",C:"国家档案局",D:"司法部"},answer:["B"],analysis:"《档案法实施办法》由国务院批准，国家档案局发布。"},
+    {id:131,subject:"档案信息化建设",type:"单选",score:1,title:"档案数据库的主要类型不包括（）",options:{A:"目录数据库",B:"全文数据库",C:"图像数据库",D:"视频数据库"},answer:["D"],analysis:"档案数据库主要包括目录、全文、多媒体数据库，视频数据库属于多媒体数据库的子类。"},
+    {id:132,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的继承性体现在（）",options:{A:"继承历史经验",B:"继承管理方法",C:"继承文化传统",D:"以上都是"},answer:["D"],analysis:"档案工作具有继承性，继承历史经验、管理方法和文化传统。"},
+    {id:133,subject:"档案工作实务",type:"单选",score:1,title:"档案展览的核心目的是（）",options:{A:"展示档案",B:"宣传档案",C:"提供利用",D:"教育公众"},answer:["C"],analysis:"档案展览的核心目的是向社会展示档案信息，提供利用服务。"},
+    {id:134,subject:"外国文件与档案管理",type:"单选",score:1,title:"法国档案改革的核心思想是（）",options:{A:"集中管理",B:"开放利用",C:"尊重全宗",D:"以上都是"},answer:["D"],analysis:"法国资产阶级大革命时期的档案改革提出集中管理、开放利用、尊重全宗等核心思想。"},
+    {id:135,subject:"档案学",type:"单选",score:1,title:"档案学的边缘性研究不包括（）",options:{A:"信息资源管理学",B:"政务信息管理",C:"档案保护技术",D:"档案法学"},answer:["C"],analysis:"档案保护技术属于应用技术研究，信息资源管理学、政务信息管理等属于边缘性研究。"},
+    {id:136,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件的背景信息是指（）",options:{A:"文件的形成环境",B:"文件的内容摘要",C:"文件的存储位置",D:"文件的修改记录"},answer:["A"],analysis:"电子文件背景信息指文件形成环境的相关信息。"},
+    {id:137,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的创新性体现在（）",options:{A:"管理理念创新",B:"技术手段创新",C:"服务方式创新",D:"以上都是"},answer:["D"],analysis:"档案工作需在管理理念、技术手段、服务方式等方面不断创新。"},
+    {id:138,subject:"档案工作实务",type:"单选",score:1,title:"档案统计报表的报送要求是（）",options:{A:"准确及时",B:"全面详细",C:"快速便捷",D:"自愿报送"},answer:["A"],analysis:"档案统计报表要求准确、及时报送，确保统计数据质量。"},
+    {id:139,subject:"档案法治建设",type:"单选",score:1,title:"档案行政许可的申请方式是（）",options:{A:"书面申请",B:"口头申请",C:"电子邮件申请",D:"以上都可以"},answer:["A"],analysis:"档案行政许可需以书面形式提出申请。"},
+    {id:140,subject:"档案信息化建设",type:"单选",score:1,title:"数字档案室建设的核心是（）",options:{A:"基础设施建设",B:"数字资源建设",C:"应用系统建设",D:"安全保障建设"},answer:["B"],analysis:"数字档案室建设以数字资源建设为核心。"},
+    {id:141,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的群众性体现在（）",options:{A:"依靠群众收集档案",B:"为群众提供利用",C:"发动群众保护档案",D:"以上都是"},answer:["D"],analysis:"档案工作具有群众性，需依靠群众收集、保护档案，为群众提供利用。"},
+    {id:142,subject:"档案工作实务",type:"单选",score:1,title:"档案保管中，防潮的核心措施是（）",options:{A:"通风",B:"除湿",C:"密封",D:"以上都是"},answer:["D"],analysis:"档案防潮需采取通风、除湿、密封等综合措施。"},
+    {id:143,subject:"外国文件与档案管理",type:"单选",score:1,title:"美国档案工作的特点是（）",options:{A:"分散式管理",B:"集中式管理",C:"混合式管理",D:"独立式管理"},answer:["A"],analysis:"美国属于分散式档案事业管理体制，联邦和地方分权管理。"},
+    {id:144,subject:"档案学",type:"单选",score:1,title:"档案学的发展趋势不包括（）",options:{A:"与相关学科交融",B:"研究角度多样化",C:"理论研究技术化",D:"研究范围单一化"},answer:["D"],analysis:"档案学发展趋势包括与相关学科交融、研究角度多样化、理论研究技术化等，研究范围不断扩大。"}, 
+    {id:145,subject:"档案学",type:"单选",score:1,title:"档案学的发展趋势不包括（）",options:{A:"与相关学科交融",B:"研究角度多样化",C:"理论研究技术化",D:"研究范围单一化"},answer:["D"],analysis:"档案学发展趋势包括与相关学科交融、研究角度多样化、理论研究技术化等，研究范围不断扩大。"},
+    {id:146,subject:"档案工作实务",type:"单选",score:1,title:"档案利用的查准率是指（）",options:{A:"检索出的相关档案数/检索出的总档案数",B:"检索出的相关档案数/全部相关档案数",C:"检索出的无关档案数/检索出的总档案数",D:"全部相关档案数/馆藏总档案数"},answer:["A"],analysis:"查准率是衡量检索精准度的指标，即检索结果中相关档案的占比。"},
+    {id:147,subject:"档案法治建设",type:"单选",score:1,title:"档案违法行为的追诉时效为自行为发生之日起（）",options:{A:"1年",B:"2年",C:"3年",D:"5年"},answer:["B"],analysis:"档案行政处罚的追诉时效为2年，超过时效不再处罚。"},
+    {id:148,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字化扫描的色彩模式优先采用（）",options:{A:"黑白二值",B:"灰度",C:"彩色",D:"RGB"},answer:["A"],analysis:"纸质档案数字化优先采用黑白二值模式，兼顾清晰度和存储体积。"},
+    {id:149,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的基础性体现在（）",options:{A:"为各项工作提供依据",B:"是国家管理的基础工作",C:"是文化建设的基础",D:"以上都是"},answer:["D"],analysis:"档案工作是党和国家各项工作的基础，为决策、管理、文化建设提供支撑。"},
+    {id:150,subject:"档案工作实务",type:"单选",score:1,title:"档案装订的核心要求是（）",options:{A:"牢固美观",B:"不损坏档案",C:"便于翻阅",D:"以上都是"},answer:["D"],analysis:"档案装订需牢固、美观、不损坏原件、方便查阅利用。"},
+    {id:151,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件的物理格式是指（）",options:{A:"文件的编码方式",B:"文件的存储结构",C:"文件的打开方式",D:"文件的编辑方式"},answer:["B"],analysis:"电子文件物理格式指数据在存储介质上的排列结构。"},
+    {id:152,subject:"档案学",type:"单选",score:1,title:"档案价值的实现形式不包括（）",options:{A:"凭证价值",B:"情报价值",C:"收藏价值",D:"文化价值"},answer:["C"],analysis:"档案核心价值为凭证、情报、文化价值，收藏价值非核心实现形式。"},
+    {id:153,subject:"档案事业概论",type:"单选",score:1,title:"我国档案工作的根本任务是（）",options:{A:"收集档案",B:"保管档案",C:"开发利用档案",D:"维护档案安全"},answer:["C"],analysis:"档案工作的根本任务是科学管理档案，为国家和社会提供利用服务。"},
+    {id:154,subject:"档案工作实务",type:"单选",score:1,title:"档案分类的基本原则不包括（）",options:{A:"客观性",B:"逻辑性",C:"实用性",D:"随意性"},answer:["D"],analysis:"档案分类需遵循客观、逻辑、实用、稳定原则，严禁随意分类。"},
+    {id:155,subject:"外国文件与档案管理",type:"单选",score:1,title:"国际档案日的日期是（）",options:{A:"6月9日",B:"7月1日",C:"9月2日",D:"11月8日"},answer:["A"],analysis:"国际档案理事会确定每年6月9日为国际档案日。"},
+    {id:156,subject:"档案法治建设",type:"单选",score:1,title:"档案行政监督的主要方式不包括（）",options:{A:"日常检查",B:"专项检查",C:"专案调查",D:"群众举报"},answer:["D"],analysis:"群众举报是监督线索来源，非行政监督的执行方式。"},
+    {id:157,subject:"档案信息化建设",type:"单选",score:1,title:"档案数据备份的核心原则是（）",options:{A:"异地备份",B:"定期备份",C:"多套备份",D:"以上都是"},answer:["D"],analysis:"档案数据备份需遵循异地、定期、多套、加密等核心原则。"},
+    {id:158,subject:"档案事业概论",type:"单选",score:1,title:"档案的凭证价值源于其（）",options:{A:"原始记录性",B:"信息性",C:"知识性",D:"社会性"},answer:["A"],analysis:"档案的原始记录性是其具有法律凭证价值的根本原因。"},
+    {id:159,subject:"档案工作实务",type:"单选",score:1,title:"档案排列的核心要求是（）",options:{A:"固定顺序",B:"便于查找",C:"保持联系",D:"以上都是"},answer:["D"],analysis:"档案排列需固定顺序、保持有机联系、方便检索查找。"},
+    {id:160,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案移交接收的核心环节是（）",options:{A:"四性检测",B:"格式转换",C:"数据备份",D:"目录著录"},answer:["A"],analysis:"电子档案移交前必须完成真实性、完整性、可用性、安全性检测。"},
+    {id:161,subject:"档案学",type:"单选",score:1,title:"档案学的理论体系核心是（）",options:{A:"基础理论",B:"应用理论",C:"技术理论",D:"边缘理论"},answer:["A"],analysis:"基础理论是档案学理论体系的核心，指导应用和技术研究。"},
+    {id:162,subject:"档案事业概论",type:"单选",score:1,title:"档案机构的主体是（）",options:{A:"档案馆",B:"档案室",C:"档案行政部门",D:"档案服务机构"},answer:["A"],analysis:"档案馆是集中保管档案的基地，是档案机构的主体。"},
+    {id:163,subject:"档案工作实务",type:"单选",score:1,title:"档案鉴定的基本方法不包括（）",options:{A:"直接鉴定法",B:"间接鉴定法",C:"宏观鉴定法",D:"抽样鉴定法"},answer:["B"],analysis:"档案鉴定方法包括直接、宏观、抽样、重点鉴定法，无间接鉴定法。"},
+    {id:164,subject:"档案法治建设",type:"单选",score:1,title:"《档案法》的立法宗旨不包括（）",options:{A:"加强档案管理",B:"规范档案收集保管",C:"仅为档案部门服务",D:"服务经济社会发展"},answer:["C"],analysis:"《档案法》立法宗旨是服务全社会，而非仅服务档案部门。"},
+    {id:165,subject:"档案信息化建设",type:"单选",score:1,title:"档案信息系统的核心功能是（）",options:{A:"档案管理",B:"数据存储",C:"检索利用",D:"安全防护"},answer:["C"],analysis:"档案信息系统以检索利用为核心，兼顾管理、存储、安全功能。"},
+    {id:166,subject:"档案事业概论",type:"单选",score:1,title:"档案与公文的根本区别是（）",options:{A:"现行效用",B:"载体",C:"形成时间",D:"内容"},answer:["A"],analysis:"公文具有现行执行效用，档案是处理完毕的历史记录。"},
+    {id:167,subject:"档案工作实务",type:"单选",score:1,title:"档案目录的核心作用是（）",options:{A:"检索档案",B:"统计档案",C:"保管档案",D:"展示档案"},answer:["A"],analysis:"档案目录是查找、检索档案的最基本工具。"},
+    {id:168,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件的稿本不包括（）",options:{A:"草稿",B:"定稿",C:"副本",D:"印刷版"},answer:["D"],analysis:"电子文件稿本分为草稿、定稿、正本、副本，无印刷版。"},
+    {id:169,subject:"档案学",type:"单选",score:1,title:"档案文献遗产保护的核心目标是（）",options:{A:"永久保存",B:"开发利用",C:"展览宣传",D:"学术研究"},answer:["A"],analysis:"档案文献遗产保护以永久保存、传承历史记忆为核心目标。"},
+    {id:170,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的服务方向是（）",options:{A:"面向机关",B:"面向社会",C:"面向群众",D:"以上都是"},answer:["D"],analysis:"档案工作坚持面向机关、社会、群众的全方位服务方向。"},
+    {id:171,subject:"档案工作实务",type:"单选",score:1,title:"档案修复材料的选择原则是（）",options:{A:"无害性",B:"兼容性",C:"可逆性",D:"以上都是"},answer:["D"],analysis:"档案修复材料必须无害、兼容、可逆，不损伤档案原件。"},
+    {id:172,subject:"档案法治建设",type:"单选",score:1,title:"档案行政责任的承担主体不包括（）",options:{A:"单位",B:"个人",C:"档案部门",D:"普通公民"},answer:["D"],analysis:"档案行政责任主体为档案单位、工作人员、相关责任人，非普通公民。"},
+    {id:173,subject:"档案信息化建设",type:"单选",score:1,title:"纸质档案数字化的流程起点是（）",options:{A:"档案整理",B:"档案扫描",C:"图像处理",D:"数据挂接"},answer:["A"],analysis:"数字化流程为：整理→扫描→处理→著录→挂接→验收，整理是起点。"},
+    {id:174,subject:"档案事业概论",type:"单选",score:1,title:"档案的情报价值体现在（）",options:{A:"提供历史参考",B:"提供决策依据",C:"提供知识信息",D:"以上都是"},answer:["D"],analysis:"档案的情报价值为工作、决策、研究提供参考信息。"},
+    {id:175,subject:"档案工作实务",type:"单选",score:1,title:"档案利用登记的核心内容不包括（）",options:{A:"利用者信息",B:"利用目的",C:"利用档案内容",D:"利用者家庭信息"},answer:["D"],analysis:"利用登记仅记录工作相关信息，不采集家庭隐私信息。"},
+    {id:176,subject:"外国文件与档案管理",type:"单选",score:1,title:"荷兰档案学家倡导的核心理论是（）",options:{A:"来源原则",B:"全宗理论",C:"双重价值论",D:"年龄鉴定论"},answer:["B"],analysis:"荷兰《档案的整理与编目手册》系统阐述了全宗理论。"},
+    {id:177,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案的安全性是指（）",options:{A:"不被篡改",B:"不被泄露",C:"不被丢失",D:"以上都是"},answer:["D"],analysis:"电子档案安全性包括防篡改、防泄露、防丢失、防破坏。"},
+    {id:178,subject:"档案学",type:"单选",score:1,title:"档案管理现代化的核心标志是（）",options:{A:"计算机应用",B:"标准化管理",C:"信息化建设",D:"人员专业化"},answer:["C"],analysis:"信息化建设是档案管理现代化的核心标志。"},
+    {id:179,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的统一领导是指（）",options:{A:"党中央统一领导",B:"国务院统一领导",C:"国家档案局统一领导",D:"地方政府统一领导"},answer:["A"],analysis:"档案工作坚持党对档案工作的统一领导，是根本原则。"},
+    {id:180,subject:"档案工作实务",type:"单选",score:1,title:"档案装具的选择要求是（）",options:{A:"符合标准",B:"防虫防潮",C:"牢固耐用",D:"以上都是"},answer:["D"],analysis:"档案装具需符合国家标准，具备防虫、防潮、耐用等特性。"},
+    {id:181,subject:"档案法治建设",type:"单选",score:1,title:"档案开放的主体是（）",options:{A:"档案馆",B:"档案室",C:"档案形成单位",D:"档案主管部门"},answer:["A"],analysis:"县级以上档案馆是档案向社会开放的法定主体。"},
+    {id:182,subject:"档案信息化建设",type:"单选",score:1,title:"档案数据迁移的核心目的是（）",options:{A:"更新设备",B:"保证长期可读",C:"释放存储空间",D:"提高运行速度"},answer:["B"],analysis:"数据迁移是为了适配新系统，保证数字档案长期可读可用。"},
+    {id:183,subject:"档案事业概论",type:"单选",score:1,title:"档案事业的组成部分不包括（）",options:{A:"档案业务工作",B:"档案行政工作",C:"档案经营工作",D:"档案教育科研"},answer:["C"],analysis:"档案事业由业务、行政、法治、教育、科研组成，无经营工作。"},
+    {id:184,subject:"档案工作实务",type:"单选",score:1,title:"档案销毁清册的保管期限为（）",options:{A:"10年",B:"30年",C:"永久",D:"定期"},answer:["C"],analysis:"档案销毁清册、审批文件均需永久保管，备查追溯。"},
+    {id:185,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件管理的核心原则是（）",options:{A:"全程管理",B:"前端控制",C:"风险管理",D:"以上都是"},answer:["D"],analysis:"电子文件管理遵循全程管理、前端控制、风险管理、集成管理原则。"},
+    {id:186,subject:"档案学",type:"单选",score:1,title:"档案编研的理论基础是（）",options:{A:"档案价值理论",B:"利用服务理论",C:"文献编纂理论",D:"以上都是"},answer:["D"],analysis:"档案编研以档案价值、利用服务、文献编纂理论为基础。"},
+    {id:187,subject:"档案事业概论",type:"单选",score:1,title:"档案分级管理是指按（）分级",options:{A:"行政区域",B:"档案重要程度",C:"保管期限",D:"载体类型"},answer:["A"],analysis:"分级管理指按中央、省、市、县行政区域分级负责档案工作。"},
+    {id:188,subject:"档案工作实务",type:"单选",score:1,title:"档案检索语言的核心要求是（）",options:{A:"专指性",B:"通用性",C:"稳定性",D:"以上都是"},answer:["D"],analysis:"检索语言需专指、通用、稳定、规范，保证检索精准。"},
+    {id:189,subject:"档案法治建设",type:"单选",score:1,title:"档案保密的核心要求是（）",options:{A:"划定密级",B:"规范管理",C:"严控知悉范围",D:"以上都是"},answer:["D"],analysis:"档案保密需定密、规范管理、严控知悉范围、定期解密。"},
+    {id:190,subject:"档案信息化建设",type:"单选",score:1,title:"数字档案资源的核心特征是（）",options:{A:"数字化",B:"网络化",C:"共享化",D:"以上都是"},answer:["D"],analysis:"数字档案资源具有数字化、网络化、共享化、集约化特征。"},
+    {id:191,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的基本矛盾是（）",options:{A:"保管与利用的矛盾",B:"数量与质量的矛盾",C:"保密与开放的矛盾",D:"传统与现代的矛盾"},answer:["A"],analysis:"档案工作基本矛盾是档案安全保管与社会利用需求的矛盾。"},
+    {id:192,subject:"档案工作实务",type:"单选",score:1,title:"档案库房选址的核心要求是（）",options:{A:"安全隐蔽",B:"交通便利",C:"环境适宜",D:"以上都是"},answer:["D"],analysis:"库房选址需安全、交通便利、环境干燥通风、远离危险源。"},
+    {id:193,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案元数据的分类不包括（）",options:{A:"管理元数据",B:"结构元数据",C:"内容元数据",D:"格式元数据"},answer:["D"],analysis:"元数据分为管理、结构、内容、保存元数据，无格式元数据。"},
+    {id:194,subject:"档案学",type:"单选",score:1,title:"档案保护技术的研究对象是（）",options:{A:"档案损毁原因",B:"档案保护方法",C:"档案修复技术",D:"以上都是"},answer:["D"],analysis:"档案保护技术研究损毁原因、防护、修复、保存方法。"},
+    {id:195,subject:"档案事业概论",type:"单选",score:1,title:"我国近代档案学的创始人是（）",options:{A:"滕固",B:"何鲁成",C:"周连宽",D:"程长源"},answer:["A"],analysis:"滕固是我国近代档案学的开创者，1935年发表《档案整理与保管》。"},
+    {id:196,subject:"档案工作实务",type:"单选",score:1,title:"档案统计分析的核心目的是（）",options:{A:"掌握工作情况",B:"发现问题",C:"指导工作",D:"以上都是"},answer:["D"],analysis:"统计分析用于掌握现状、发现问题、科学决策、指导工作。"},
+    {id:197,subject:"档案法治建设",type:"单选",score:1,title:"档案解密的核心依据是（）",options:{A:"保密期限",B:"档案价值",C:"利用需求",D:"上级指令"},answer:["A"],analysis:"档案解密以法定保密期限为核心依据，到期依法解密。"},
+    {id:198,subject:"档案信息化建设",type:"单选",score:1,title:"档案网络服务的核心目标是（）",options:{A:"便捷利用",B:"安全可控",C:"资源共享",D:"以上都是"},answer:["D"],analysis:"网络服务目标是安全、便捷、共享，满足社会利用需求。"},
+    {id:199,subject:"档案事业概论",type:"单选",score:1,title:"档案的历史价值体现在（）",options:{A:"记录历史",B:"佐证历史",C:"传承历史",D:"以上都是"},answer:["D"],analysis:"档案是历史的原始记录，具有记录、佐证、传承历史的核心价值。"},
+    {id:200,subject:"档案工作实务",type:"单选",score:1,title:"档案整理的最终目的是（）",options:{A:"美观整齐",B:"便于保管利用",C:"符合标准",D:"方便统计"},answer:["B"],analysis:"档案整理的最终目的是科学保管，方便检索和利用。"},
+    {id:201,subject:"档案法治建设",type:"单选",score:1,title:"向档案馆移交、捐赠档案的单位和个人，对档案享有（）",options:{A:"所有权",B:"优先利用权",C:"处置权",D:"修改权"},answer:["B"],analysis:"向档案馆移交、捐赠档案的单位和个人，享有优先利用权，并可限制利用范围。"},
+    {id:202,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件形成部门的核心职责是（）",options:{A:"归档质量管控",B:"系统维护",C:"数据备份",D:"档案保管"},answer:["A"],analysis:"电子文件形成部门负责文件形成、审核及归档前的质量管控。"},
+    {id:203,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字化加工人员的核心要求是（）",options:{A:"保密培训",B:"技能培训",C:"持证上岗",D:"以上都是"},answer:["D"],analysis:"数字化加工人员需经保密、技能培训，签订保密协议，持证上岗。"},
+    {id:204,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的“双服务”方向是指（）",options:{A:"服务党和国家、服务人民群众",B:"服务机关、服务社会",C:"服务经济、服务文化",D:"服务当前、服务历史"},answer:["A"],analysis:"档案工作坚持服务党和国家工作大局、服务人民群众的双服务方向。"},
+    {id:205,subject:"档案工作实务",type:"单选",score:1,title:"声像档案整理的核心单位是（）",options:{A:"件",B:"卷",C:"盘",D:"张"},answer:["A"],analysis:"声像档案整理以“件”为基本单位，与文书档案整理规则统一。"},
+    {id:206,subject:"外国文件与档案管理",type:"单选",score:1,title:"加拿大宏观鉴定理论的核心是（）",options:{A:"鉴定文件内容",B:"鉴定文件形成者职能",C:"鉴定文件保管期限",D:"鉴定文件利用价值"},answer:["B"],analysis:"宏观鉴定理论以文件形成者的职能重要性为核心鉴定依据。"},
+    {id:207,subject:"档案学",type:"单选",score:1,title:"档案利用理论的核心是（）",options:{A:"满足利用需求",B:"保障档案安全",C:"规范利用流程",D:"扩大开放范围"},answer:["A"],analysis:"档案利用理论以研究和满足社会利用需求为核心。"},
+    {id:208,subject:"档案事业概论",type:"单选",score:1,title:"档案资源建设的核心要求是（）",options:{A:"应收尽收",B:"应归尽归",C:"完整齐全",D:"以上都是"},answer:["D"],analysis:"档案资源建设坚持应收尽收、应归尽归，确保档案完整齐全。"},
+    {id:209,subject:"档案工作实务",type:"单选",score:1,title:"档案复制件的法律效力（）",options:{A:"等同于原件",B:"经证明与原件一致时有效",C:"无法律效力",D:"视情况而定"},answer:["B"],analysis:"档案复制件经档案保管单位证明与原件一致的，具有相应法律效力。"},
+    {id:210,subject:"档案法治建设",type:"单选",score:1,title:"档案主管部门的核心职权不包括（）",options:{A:"行政处罚权",B:"行政许可权",C:"档案所有权",D:"行政监督权"},answer:["C"],analysis:"档案主管部门行使监管职权，不直接拥有档案所有权。"},
+    {id:211,subject:"档案信息化建设",type:"单选",score:1,title:"档案存储介质的首选类型是（）",options:{A:"硬盘",B:"光盘",C:"磁带",D:"U盘"},answer:["A"],analysis:"企业级硬盘是档案数字资源存储的首选介质，稳定性强。"},
+    {id:212,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案的原始性体现在（）",options:{A:"内容未篡改",B:"元数据完整",C:"形成过程真实",D:"以上都是"},answer:["D"],analysis:"电子档案原始性包括内容、结构、背景、形成过程的真实性。"},
+    {id:213,subject:"档案事业概论",type:"单选",score:1,title:"我国档案事业发展的根本保证是（）",options:{A:"党的领导",B:"法治保障",C:"资金支持",D:"人才队伍"},answer:["A"],analysis:"坚持党的领导是我国档案事业发展的根本政治保证。"},
+    {id:214,subject:"档案工作实务",type:"单选",score:1,title:"档案密级的划分依据是（）",options:{A:"国家保密法",B:"档案法",C:"行业规定",D:"单位制度"},answer:["A"],analysis:"档案密级严格按照《保守国家秘密法》及其配套规定划分。"},
+    {id:215,subject:"档案学",type:"单选",score:1,title:"文件生命周期理论的核心观点是（）",options:{A:"文件分阶段运动",B:"文件全程管理",C:"文件前端控制",D:"文件价值变化"},answer:["A"],analysis:"文件生命周期理论核心是文件从形成到销毁/永久保存的阶段性运动。"},
+    {id:216,subject:"档案法治建设",type:"单选",score:1,title:"档案服务的基本原则是（）",options:{A:"平等利用",B:"有偿服务",C:"限制利用",D:"免费服务"},answer:["A"],analysis:"档案向社会开放后，公民、法人享有平等利用的权利。"},
+    {id:217,subject:"档案工作实务",type:"单选",score:1,title:"档案库房温湿度监测的频率要求是（）",options:{A:"每日1次",B:"每日2次",C:"每周1次",D:"每月1次"},answer:["B"],analysis:"档案库房温湿度应每日上、下午各监测记录1次。"},
+    {id:218,subject:"档案信息化建设",type:"单选",score:1,title:"档案数据脱敏的核心目的是（）",options:{A:"保护隐私",B:"压缩数据",C:"简化检索",D:"加快传输"},answer:["A"],analysis:"数据脱敏用于隐藏敏感信息，保护个人隐私和信息安全。"},
+    {id:219,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件管理系统的核心模块是（）",options:{A:"归档模块",B:"检索模块",C:"保管模块",D:"利用模块"},answer:["A"],analysis:"归档模块是电子文件管理系统的核心，实现文件规范化归档。"},
+    {id:220,subject:"档案事业概论",type:"单选",score:1,title:"档案人才队伍建设的核心要求是（）",options:{A:"专业化",B:"年轻化",C:"知识化",D:"以上都是"},answer:["D"],analysis:"档案队伍建设坚持专业化、年轻化、知识化、职业化要求。"},
+    {id:221,subject:"档案工作实务",type:"单选",score:1,title:"档案移交清册的份数要求是（）",options:{A:"一式两份",B:"一式三份",C:"一式四份",D:"一式五份"},answer:["B"],analysis:"档案移交清册应编制一式三份，交接双方各执一份，存档一份。"},
+    {id:222,subject:"外国文件与档案管理",type:"单选",score:1,title:"欧洲档案工作的核心传统是（）",options:{A:"来源原则",B:"事由原则",C:"开放利用",D:"集中管理"},answer:["A"],analysis:"来源原则是欧洲档案工作传承数百年的核心传统。"},
+    {id:223,subject:"档案法治建设",type:"单选",score:1,title:"档案违法行为造成损失的，应当依法承担（）",options:{A:"行政责任",B:"民事责任",C:"刑事责任",D:"纪律责任"},answer:["B"],analysis:"造成档案损毁、灭失等损失的，需依法承担民事赔偿责任。"},
+    {id:224,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字资源长期保存的核心策略是（）",options:{A:"格式标准化",B:"定期迁移",C:"多副本存储",D:"以上都是"},answer:["D"],analysis:"长期保存需标准化格式、定期迁移、多副本、异地存储等策略。"},
+    {id:225,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的“三个体系”建设不包括（）",options:{A:"资源体系",B:"利用体系",C:"安全体系",D:"监管体系"},answer:["D"],analysis:"档案工作三大体系：资源体系、利用体系、安全体系。"},
+    {id:226,subject:"档案工作实务",type:"单选",score:1,title:"档案鉴定小组的组成主体是（）",options:{A:"单位负责人、档案人员、业务人员",B:"仅档案人员",C:"仅业务人员",D:"外部专家"},answer:["A"],analysis:"档案鉴定小组由单位负责人、档案部门、业务部门人员共同组成。"},
+    {id:227,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案的封装格式首选（）",options:{A:"7-ZIP",B:"RAR",C:"ZIP",D:"TAR"},answer:["C"],analysis:"ZIP是通用、开源、无版权的电子档案封装首选格式。"},
+    {id:228,subject:"档案学",type:"单选",score:1,title:"档案价值的时效性体现在（）",options:{A:"价值随时间变化",B:"价值永久不变",C:"价值逐渐消失",D:"价值持续提升"},answer:["A"],analysis:"档案价值随时间、社会需求变化，具有明显的时效性。"},
+    {id:229,subject:"档案法治建设",type:"单选",score:1,title:"档案开放审核的主体是（）",options:{A:"档案形成单位",B:"档案馆",C:"档案主管部门",D:"以上都是"},answer:["D"],analysis:"档案开放审核由形成单位、档案馆、主管部门共同负责。"},
+    {id:230,subject:"档案工作实务",type:"单选",score:1,title:"档案防虫的核心措施是（）",options:{A:"放置防虫剂",B:"定期消杀",C:"密封库房",D:"以上都是"},answer:["D"],analysis:"档案防虫需物理防护、药剂防治、定期消杀相结合。"},
+    {id:231,subject:"档案信息化建设",type:"单选",score:1,title:"档案检索系统的核心性能指标是（）",options:{A:"查全率",B:"查准率",C:"响应速度",D:"以上都是"},answer:["D"],analysis:"检索系统核心指标：查全率、查准率、响应速度、稳定性。"},
+    {id:232,subject:"档案事业概论",type:"单选",score:1,title:"档案与信息资源的关系是（）",options:{A:"档案是重要信息资源",B:"信息资源包含档案",C:"相互独立",D:"完全等同"},answer:["A"],analysis:"档案是国家重要的信息资源和历史文化遗产。"},
+    {id:233,subject:"档案工作实务",type:"单选",score:1,title:"档案编研的核心价值是（）",options:{A:"深度开发档案",B:"方便利用",C:"传播档案文化",D:"以上都是"},answer:["D"],analysis:"编研实现档案深度开发、便捷利用、文化传播多重价值。"},
+    {id:234,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案的版本管理核心是（）",options:{A:"锁定定稿",B:"记录修改",C:"区分稿本",D:"以上都是"},answer:["D"],analysis:"版本管理需锁定定稿、记录修改、区分草稿/定稿/正本。"},
+    {id:235,subject:"档案法治建设",type:"单选",score:1,title:"《档案法》规定的档案利用类型不包括（）",options:{A:"阅览",B:"复制",C:"摘录",D:"出售"},answer:["D"],analysis:"档案合法利用包括阅览、复制、摘录，严禁出售档案。"},
+    {id:236,subject:"档案工作实务",type:"单选",score:1,title:"档案防霉的核心措施是（）",options:{A:"控制湿度",B:"通风换气",C:"定期检查",D:"以上都是"},answer:["D"],analysis:"防霉核心是控制湿度、通风、清洁、定期检查。"},
+    {id:237,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字化成果的存储格式要求是（）",options:{A:"通用标准格式",B:"专用格式",C:"压缩格式",D:"加密格式"},answer:["A"],analysis:"数字化成果必须采用通用、非加密、长期可读的标准格式。"},
+    {id:238,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的“四性”要求不包括（）",options:{A:"政治性",B:"服务性",C:"经济性",D:"安全性"},answer:["C"],analysis:"档案工作核心要求：政治性、人民性、科学性、安全性。"},
+    {id:239,subject:"档案工作实务",type:"单选",score:1,title:"档案利用收费的依据是（）",options:{A:"国家规定",B:"单位规定",C:"随意收费",D:"免费服务"},answer:["A"],analysis:"档案利用收费严格按照国家价格主管部门规定执行。"},
+    {id:240,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件的形成过程不包括（）",options:{A:"起草",B:"审核",C:"印刷",D:"签发"},answer:["C"],analysis:"电子文件形成：起草、审核、签发、归档，无印刷环节。"},
+    {id:241,subject:"档案法治建设",type:"单选",score:1,title:"档案工作人员的核心义务是（）",options:{A:"保密义务",B:"服务义务",C:"管理义务",D:"以上都是"},answer:["D"],analysis:"档案人员需履行保密、规范管理、优质服务的法定义务。"},
+    {id:242,subject:"档案工作实务",type:"单选",score:1,title:"档案的分类号作用是（）",options:{A:"标识档案类别",B:"排序档案",C:"检索档案",D:"以上都是"},answer:["D"],analysis:"分类号用于标识类别、排列顺序、检索定位档案。"},
+    {id:243,subject:"档案信息化建设",type:"单选",score:1,title:"档案信息系统用户权限管理核心是（）",options:{A:"最小权限",B:"最大权限",C:"统一权限",D:"无权限"},answer:["A"],analysis:"用户权限遵循最小授权原则，严控信息访问范围。"},
+    {id:244,subject:"档案事业概论",type:"单选",score:1,title:"档案事业与文化建设的关系是（）",options:{A:"档案是文化载体",B:"文化建设促进档案事业",C:"相互促进",D:"以上都是"},answer:["D"],analysis:"档案事业是文化建设的重要组成，二者相互支撑、相互促进。"},
+    {id:245,subject:"档案工作实务",type:"单选",score:1,title:"档案卷内目录的核心内容不包括（）",options:{A:"件号",B:"题名",C:"责任人",D:"档案内容全文"},answer:["D"],analysis:"卷内目录记录件号、题名、日期、页号等，不包含全文内容。"},
+    {id:246,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案长期保存的技术风险不包括（）",options:{A:"格式过时",B:"介质损坏",C:"内容泄密",D:"系统兼容"},answer:["C"],analysis:"长期保存风险：格式、介质、系统兼容，泄密属于安全风险。"},
+    {id:247,subject:"档案法治建设",type:"单选",score:1,title:"擅自提供、抄录档案的行为属于（）",options:{A:"档案违法行为",B:"正常工作行为",C:"利用行为",D:"管理行为"},answer:["A"],analysis:"擅自提供、抄录、复制档案均违反《档案法》，属于违法行为。"},
+    {id:248,subject:"档案工作实务",type:"单选",score:1,title:"档案的档号组成不包括（）",options:{A:"全宗号",B:"目录号",C:"件号",D:"作者名"},answer:["D"],analysis:"档号结构：全宗号-目录号-案卷号-件号/页号，无作者名。"},
+    {id:249,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字水印的作用是（）",options:{A:"版权保护",B:"溯源追责",C:"防止篡改",D:"以上都是"},answer:["D"],analysis:"数字水印用于版权保护、内容溯源、防篡改、防盗用。"},
+    {id:250,subject:"档案事业概论",type:"单选",score:1,title:"新中国档案事业的开端是（）",options:{A:"1949年",B:"1954年",C:"1956年",D:"1988年"},answer:["A"],analysis:"1949年新中国成立，开启了社会主义档案事业的新篇章。"},
+    {id:251,subject:"档案工作实务",type:"单选",score:1,title:"档案保管期限表的核心作用是（）",options:{A:"规范鉴定工作",B:"统一保管标准",C:"指导销毁工作",D:"以上都是"},answer:["D"],analysis:"保管期限表是档案鉴定、划分期限、销毁工作的法定依据。"},
+    {id:252,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案的利用方式不包括（）",options:{A:"在线阅览",B:"下载打印",C:"物理借阅",D:"数据共享"},answer:["C"],analysis:"电子档案为数字形式，无物理实体借阅方式。"},
+    {id:253,subject:"档案法治建设",type:"单选",score:1,title:"档案主管部门对档案工作实行（）",options:{A:"统一监督管理",B:"自由管理",C:"间接管理",D:"放任管理"},answer:["A"],analysis:"档案主管部门对本行政区域内档案工作实行统一监督管理。"},
+    {id:254,subject:"档案工作实务",type:"单选",score:1,title:"档案去污处理的核心原则是（）",options:{A:"不损伤档案",B:"彻底清洁",C:"快速处理",D:"批量处理"},answer:["A"],analysis:"档案去污、除尘必须以不损伤档案原件为首要原则。"},
+    {id:255,subject:"档案信息化建设",type:"单选",score:1,title:"档案容灾备份的核心目标是（）",options:{A:"业务连续性",B:"数据完整性",C:"快速恢复",D:"以上都是"},answer:["D"],analysis:"容灾备份保障数据完整、业务连续、灾难后快速恢复。"},
+    {id:256,subject:"档案事业概论",type:"单选",score:1,title:"档案工作与国家治理的关系是（）",options:{A:"基础性支撑",B:"凭证性依据",C:"服务性保障",D:"以上都是"},answer:["D"],analysis:"档案工作是国家治理的基础性、支撑性、保障性工作。"},
+    {id:257,subject:"档案工作实务",type:"单选",score:1,title:"档案检索的核心目标是（）",options:{A:"快速精准查找",B:"全面统计",C:"规范管理",D:"安全保管"},answer:["A"],analysis:"档案检索的核心目标是快速、准确找到所需档案。"},
+    {id:258,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件的真实性保障基础是（）",options:{A:"全程管控",B:"事后审核",C:"人工检查",D:"系统自动记录"},answer:["A"],analysis:"电子文件真实性依靠形成、流转、归档全程管控保障。"},
+    {id:259,subject:"档案法治建设",type:"单选",score:1,title:"档案公布权的主体是（）",options:{A:"档案所有者",B:"档案馆",C:"形成单位",D:"以上都是"},answer:["A"],analysis:"档案公布权属于档案所有者，未经允许不得擅自公布。"},
+    {id:260,subject:"档案工作实务",type:"单选",score:1,title:"档案展览的类型不包括（）",options:{A:"固定展览",B:"临时展览",C:"网上展览",D:"私人展览"},answer:["D"],analysis:"档案展览分为固定、临时、巡回、网上展览，无私人展览。"},
+    {id:261,subject:"档案信息化建设",type:"单选",score:1,title:"档案数据质量管控的核心要求是（）",options:{A:"准确完整",B:"规范标准",C:"一致可用",D:"以上都是"},answer:["D"],analysis:"数据质量要求：准确、完整、规范、一致、长期可用。"},
+    {id:262,subject:"档案事业概论",type:"单选",score:1,title:"档案的社会价值核心是（）",options:{A:"服务人民",B:"传承文明",C:"资政育人",D:"以上都是"},answer:["D"],analysis:"档案社会价值：服务人民、传承文明、资政育人、服务发展。"},
+    {id:263,subject:"档案工作实务",type:"单选",score:1,title:"档案统计调查的核心方法是（）",options:{A:"全面调查",B:"抽样调查",C:"重点调查",D:"以上都是"},answer:["D"],analysis:"档案统计采用全面、抽样、重点等多种调查方法结合。"},
+    {id:264,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案移交的介质要求是（）",options:{A:"专用存储介质",B:"通用存储介质",C:"一次性介质",D:"可擦写介质"},answer:["B"],analysis:"电子档案移交采用通用、标准、合规的离线存储介质。"},
+    {id:265,subject:"档案法治建设",type:"单选",score:1,title:"档案工作的法律底线是（）",options:{A:"安全保密",B:"开放利用",C:"规范管理",D:"高效服务"},answer:["A"],analysis:"安全保密是档案工作的法律底线和首要任务。"},
+    {id:266,subject:"档案工作实务",type:"单选",score:1,title:"档案修裱的核心技术是（）",options:{A:"托裱法",B:"修补法",C:"去污法",D:"去酸法"},answer:["A"],analysis:"托裱法是纸质档案修复、加固最常用的核心技术。"},
+    {id:267,subject:"档案信息化建设",type:"单选",score:1,title:"数字档案室的适用对象是（）",options:{A:"各级机关单位",B:"档案馆",C:"企业",D:"个人"},answer:["A"],analysis:"数字档案室是各级机关、团体、事业单位档案管理的标准模式。"},
+    {id:268,subject:"档案事业概论",type:"单选",score:1,title:"档案工作的人民性体现在（）",options:{A:"为人民服务",B:"开放共享",C:"便民利民",D:"以上都是"},answer:["D"],analysis:"人民性是档案工作的根本属性，坚持为民服务、开放共享。"},
+    {id:269,subject:"档案工作实务",type:"单选",score:1,title:"档案利用效果的核心体现是（）",options:{A:"解决实际问题",B:"提高工作效率",C:"创造经济效益",D:"以上都是"},answer:["D"],analysis:"利用效果体现在解决问题、提效、创收、决策支撑等方面。"},
+    {id:270,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件去重的核心依据是（）",options:{A:"文件内容",B:"文件名称",C:"文件哈希值",D:"文件大小"},answer:["C"],analysis:"哈希值是电子文件唯一性标识，是去重的核心依据。"},
+    {id:271,subject:"档案法治建设",type:"单选",score:1,title:"档案法规定的档案范畴不包括（）",options:{A:"文字",B:"图片",C:"音频",D:"私人日常笔记"},answer:["D"],analysis:"档案法界定的档案是对国家和社会有保存价值的记录，私人笔记除外。"},
+    {id:272,subject:"档案工作实务",type:"单选",score:1,title:"档案去酸处理的核心目的是（）",options:{A:"延长寿命",B:"提高亮度",C:"增加厚度",D:"美化外观"},answer:["A"],analysis:"纸张去酸是为了中和酸性物质，延缓老化，延长档案寿命。"},
+    {id:273,subject:"档案信息化建设",type:"单选",score:1,title:"档案元数据管理的核心要求是（）",options:{A:"同步采集",B:"完整准确",C:"长期保存",D:"以上都是"},answer:["D"],analysis:"元数据需同步采集、完整准确、与档案一并长期保存。"},
+    {id:274,subject:"档案事业概论",type:"单选",score:1,title:"档案事业高质量发展的核心是（）",options:{A:"依法管档",B:"资源建设",C:"服务人民",D:"安全发展"},answer:["C"],analysis:"档案事业高质量发展以服务党和国家、服务人民群众为核心。"},
+    {id:275,subject:"档案工作实务",type:"单选",score:1,title:"档案分类方案的核心要求是（）",options:{A:"稳定性",B:"实用性",C:"逻辑性",D:"以上都是"},answer:["D"],analysis:"分类方案要求稳定、实用、逻辑清晰、便于操作。"},
+    {id:276,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案管理的责任主体是（）",options:{A:"形成单位",B:"档案馆",C:"主管部门",D:"运维单位"},answer:["A"],analysis:"电子文件形成单位是电子档案管理的第一责任主体。"},
+    {id:277,subject:"档案法治建设",type:"单选",score:1,title:"档案监督检查的核心内容不包括（）",options:{A:"制度建设",B:"人员编制",C:"安全保管",D:"利用服务"},answer:["B"],analysis:"监督检查核心：制度、收集、保管、利用、安全，不含人员编制。"},
+    {id:278,subject:"档案工作实务",type:"单选",score:1,title:"档案装具排列的核心要求是（）",options:{A:"有序整齐",B:"利于通风",C:"方便取用",D:"以上都是"},answer:["D"],analysis:"装具排列整齐、有序、通风、便于档案存取和库房管理。"},
+    {id:279,subject:"档案信息化建设",type:"单选",score:1,title:"档案信息系统升级改造的核心原则是（）",options:{A:"数据不丢失",B:"业务不中断",C:"兼容原有数据",D:"以上都是"},answer:["D"],analysis:"系统升级确保数据安全、业务连续、兼容历史数据。"},
+    {id:280,subject:"档案事业概论",type:"单选",score:1,title:"档案与国家安全的关系是（）",options:{A:"档案是安全屏障",B:"维护国家安全",C:"保守国家秘密",D:"以上都是"},answer:["D"],analysis:"档案工作事关国家安全、秘密安全、文化安全。"},
+    {id:281,subject:"档案工作实务",type:"单选",score:1,title:"档案利用审批的核心依据是（）",options:{A:"密级和开放范围",B:"利用者身份",C:"利用目的",D:"单位规定"},answer:["A"],analysis:"利用审批严格按照档案密级、开放权限和管理规定执行。"},
+    {id:282,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案格式转换的核心目标是（）",options:{A:"长期可读",B:"减小体积",C:"提高清晰度",D:"方便传输"},answer:["A"],analysis:"格式转换为标准格式，保障电子档案长期可读可用。"},
+    {id:283,subject:"档案法治建设",type:"单选",score:1,title:"档案工作经费的保障主体是（）",options:{A:"同级财政",B:"单位自筹",C:"社会捐赠",D:"个人出资"},answer:["A"],analysis:"机关、档案馆档案工作经费列入同级财政预算予以保障。"},
+    {id:284,subject:"档案工作实务",type:"单选",score:1,title:"档案目录数据库建设的核心要求是（）",options:{A:"著录规范",B:"数据准确",C:"检索便捷",D:"以上都是"},answer:["D"],analysis:"目录数据库要求著录规范、数据准确、检索高效便捷。"},
+    {id:285,subject:"档案信息化建设",type:"单选",score:1,title:"档案网络安全等级保护的责任主体是（）",options:{A:"运营使用单位",B:"建设单位",C:"监管单位",D:"运维单位"},answer:["A"],analysis:"网络运营使用单位是安全等级保护的责任主体。"},
+    {id:286,subject:"档案事业概论",type:"单选",score:1,title:"新时代档案工作的基本遵循是（）",options:{A:"档案法",B:"党的方针政策",C:"四个好目标",D:"行业标准"},answer:["C"],analysis:"依法管档、科学治档，牢牢把握“四个好”“两个服务”目标。"},
+    {id:287,subject:"档案工作实务",type:"单选",score:1,title:"档案整理工作的灵魂是（）",options:{A:"保持文件联系",B:"美观整齐",C:"分类科学",D:"编号规范"},answer:["A"],analysis:"档案整理的灵魂是保持文件之间的历史有机联系。"},
+    {id:288,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案销毁的核心要求是（）",options:{A:"不可恢复",B:"登记备案",C:"审批授权",D:"以上都是"},answer:["D"],analysis:"电子档案销毁需审批、备案、彻底删除且不可恢复。"},
+    {id:289,subject:"档案法治建设",type:"单选",score:1,title:"公民依法享有档案的（）",options:{A:"利用权",B:"所有权",C:"处置权",D:"公布权"},answer:["A"],analysis:"公民、法人和其他组织依法享有开放档案的利用权。"},
+    {id:290,subject:"档案工作实务",type:"单选",score:1,title:"档案库房安全检查的频率要求是（）",options:{A:"每日",B:"每周",C:"每月",D:"每季度"},answer:["A"],analysis:"档案库房安全（防火、防盗）应每日进行检查。"},
+    {id:291,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字资源共享的前提是（）",options:{A:"安全可控",B:"全面开放",C:"免费服务",D:"快速传输"},answer:["A"],analysis:"数字资源共享以安全可控、保护秘密和隐私为前提。"},
+    {id:292,subject:"档案事业概论",type:"单选",score:1,title:"档案学的学科性质是（）",options:{A:"社会科学",B:"自然科学",C:"交叉学科",D:"应用学科"},answer:["C"],analysis:"档案学是社会科学、自然科学、技术科学交融的交叉学科。"},
+    {id:293,subject:"档案工作实务",type:"单选",score:1,title:"档案移交的核心要求是（）",options:{A:"按期移交",B:"完整齐全",C:"整理规范",D:"以上都是"},answer:["D"],analysis:"档案移交需按期、完整、规范、手续齐全。"},
+    {id:294,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子文件采集的核心范围是（）",options:{A:"文件+元数据",B:"仅文件内容",C:"仅目录数据",D:"仅背景信息"},answer:["A"],analysis:"电子文件采集必须包含文件内容和配套元数据。"},
+    {id:295,subject:"档案法治建设",type:"单选",score:1,title:"档案工作实行（）的领导体制",options:{A:"党统一领导",B:"政府领导",C:"人大领导",D:"政协领导"},answer:["A"],analysis:"档案工作实行统一领导、分级管理的体制，坚持党统一领导。"},
+    {id:296,subject:"档案工作实务",type:"单选",score:1,title:"档案参考资料的核心特点是（）",options:{A:"加工编写",B:"原文汇编",C:"系统整理",D:"直观展示"},answer:["A"],analysis:"参考资料是对档案内容加工编写而成，区别于原文汇编。"},
+    {id:297,subject:"档案信息化建设",type:"单选",score:1,title:"档案数字化外包服务的核心管控是（）",options:{A:"保密管控",B:"质量管控",C:"安全管控",D:"以上都是"},answer:["D"],analysis:"外包服务重点管控保密、质量、数据安全、现场管理。"},
+    {id:298,subject:"档案事业概论",type:"单选",score:1,title:"档案的“四个得以”目标不包括（）",options:{A:"得以保护",B:"得以利用",C:"得以销毁",D:"得以传承"},answer:["C"],analysis:"档案工作目标：得以保护、利用、传承、发展，无销毁目标。"},
+    {id:299,subject:"档案工作实务",type:"单选",score:1,title:"档案管理的核心环节是（）",options:{A:"收集",B:"整理",C:"保管",D:"利用"},answer:["A"],analysis:"收集是档案管理的起点和首要环节，决定资源质量。"},
+    {id:300,subject:"电子文件归档和电子档案管理",type:"单选",score:1,title:"电子档案与纸质档案的关系是（）",options:{A:"同等效力",B:"纸质优先",C:"电子优先",D:"相互独立"},answer:["A"],analysis:"2020年《档案法》明确电子档案与传统载体档案具有同等效力。"},
+    {id:301,subject:"档案事业概论",type:"多选",score:2,title:"档案的基本价值包括（）",options:{A:"凭证价值",B:"情报价值",C:"文化价值",D:"收藏价值"},answer:["A","B","C"],analysis:"档案核心价值为凭证、情报、文化价值，收藏价值不属于基本价值。"},
+    {id:302,subject:"档案法治建设",type:"多选",score:2,title:"《档案法》规定的档案违法行为包括（）",options:{A:"擅自销毁档案",B:"擅自提供抄录档案",C:"篡改档案",D:"合法利用开放档案"},answer:["A","B","C"],analysis:"合法利用开放档案不属于违法行为，其余均为档案违法行为。"},
+    {id:303,subject:"档案工作实务",type:"多选",score:2,title:"档案整理的基本原则有（）",options:{A:"保持文件历史联系",B:"便于保管利用",C:"符合规范标准",D:"随意分类整理"},answer:["A","B","C"],analysis:"档案整理严禁随意分类，需遵循历史联系、便于利用、符合标准原则。"},
+    {id:304,subject:"电子文件归档",type:"多选",score:2,title:"电子档案的四性检测包括（）",options:{A:"真实性",B:"完整性",C:"可用性",D:"安全性"},answer:["A","B","C","D"],analysis:"电子档案移交接收必须检测真实性、完整性、可用性、安全性。"},
+    {id:305,subject:"档案信息化建设",type:"多选",score:2,title:"档案数字化的核心流程包括（）",options:{A:"档案整理",B:"扫描图像处理",C:"著录挂接",D:"验收交付"},answer:["A","B","C","D"],analysis:"纸质档案数字化标准流程：整理、扫描、处理、著录、挂接、验收。"},
+    {id:306,subject:"档案工作实务",type:"多选",score:2,title:"档案库房八防措施包含（）",options:{A:"防火防水",B:"防潮防霉",C:"防虫防鼠",D:"防光防尘"},answer:["A","B","C","D"],analysis:"档案库房八防：防火、防水、防潮、防霉、防虫、防鼠、防光、防尘。"},
+    {id:307,subject:"档案学",type:"多选",score:2,title:"文件生命周期理论的阶段包括（）",options:{A:"现行期",B:"半现行期",C:"非现行期",D:"销毁期"},answer:["A","B","C"],analysis:"文件生命周期分为现行、半现行、非现行三个阶段，销毁期不属于阶段划分。"},
+    {id:308,subject:"档案事业概论",type:"多选",score:2,title:"我国档案工作的基本原则包括（）",options:{A:"统一领导分级管理",B:"维护档案完整安全",C:"便于社会各方面利用",D:"分散自主管理"},answer:["A","B","C"],analysis:"我国档案工作实行统一领导、分级管理，维护完整安全，便于利用。"},
+    {id:309,subject:"档案法治建设",type:"多选",score:2,title:"档案开放的主体包括（）",options:{A:"县级以上档案馆",B:"机关档案室",C:"企事业单位",D:"个人档案保管者"},answer:["A","B","C"],analysis:"法定档案开放主体为县级以上档案馆、机关、企事业单位档案室。"},
+    {id:310,subject:"档案工作实务",type:"多选",score:2,title:"档案鉴定的基本方法有（）",options:{A:"直接鉴定法",B:"宏观鉴定法",C:"抽样鉴定法",D:"主观判定法"},answer:["A","B","C"],analysis:"档案鉴定方法包括直接、宏观、抽样鉴定法，严禁主观判定。"},
+    {id:311,subject:"电子文件归档",type:"多选",score:2,title:"电子文件管理的核心原则有（）",options:{A:"全程管理",B:"前端控制",C:"风险管理",D:"事后补救"},answer:["A","B","C"],analysis:"电子文件管理遵循全程、前端、风险、集成管理原则，不提倡事后补救。"},
+    {id:312,subject:"档案信息化建设",type:"多选",score:2,title:"档案数据备份的要求包括（）",options:{A:"异地备份",B:"定期备份",C:"多套备份",D:"随意备份"},answer:["A","B","C"],analysis:"档案数据备份需异地、定期、多套、加密，严禁随意备份。"},
+    {id:313,subject:"档案工作实务",type:"多选",score:2,title:"档号的组成要素包括（）",options:{A:"全宗号",B:"目录号",C:"案卷号",D:"件号"},answer:["A","B","C","D"],analysis:"档号标准结构：全宗号-目录号-案卷号-件号/页号。"},
+    {id:314,subject:"外国档案管理",type:"多选",score:2,title:"来源原则的核心要求包括（）",options:{A:"尊重形成来源",B:"保持全宗不可分散",C:"按事由分类",D:"维护历史联系"},answer:["A","B","D"],analysis:"来源原则核心是尊重来源、全宗完整、维护历史联系，事由原则与之对立。"},
+    {id:315,subject:"档案编研",type:"多选",score:2,title:"档案编研成果的类型包括（）",options:{A:"大事记",B:"组织沿革",C:"基础数字汇编",D:"档案复制件"},answer:["A","B","C"],analysis:"编研成果为加工编写成果，复制件不属于编研成果。"},
+    {id:316,subject:"档案事业概论",type:"多选",score:2,title:"档案机构的类型包括（）",options:{A:"档案馆",B:"档案室",C:"档案行政部门",D:"档案服务机构"},answer:["A","B","C","D"],analysis:"我国档案机构包括行政、馆藏、室藏、社会服务机构四大类。"},
+    {id:317,subject:"档案法治建设",type:"多选",score:2,title:"档案工作人员的法定义务有（）",options:{A:"保密义务",B:"规范管理义务",C:"服务义务",D:"随意处置义务"},answer:["A","B","C"],analysis:"档案人员需履行保密、管理、服务义务，严禁随意处置档案。"},
+    {id:318,subject:"档案工作实务",type:"多选",score:2,title:"档案利用的方式包括（）",options:{A:"阅览",B:"复制",C:"摘录",D:"出售"},answer:["A","B","C"],analysis:"档案合法利用为阅览、复制、摘录，出售档案属于违法行为。"},
+    {id:319,subject:"电子文件归档",type:"多选",score:2,title:"电子档案元数据的类型包括（）",options:{A:"管理元数据",B:"结构元数据",C:"内容元数据",D:"格式元数据"},answer:["A","B","C"],analysis:"元数据分为管理、结构、内容、保存元数据，无格式元数据分类。"},
+    {id:320,subject:"档案信息化建设",type:"多选",score:2,title:"数字档案室的建设要求包括（）",options:{A:"资源数字化",B:"管理网络化",C:"利用便捷化",D:"安全可控化"},answer:["A","B","C","D"],analysis:"数字档案室建设核心要求：资源、管理、利用、安全四大维度标准化。"},
+    {id:321,subject:"档案工作实务",type:"多选",score:2,title:"档案修复的基本原则包括（）",options:{A:"不损伤原件",B:"可逆性",C:"最小干预",D:"美观优先"},answer:["A","B","C"],analysis:"档案修复以保护原件为核心，可逆、最小干预，不追求美观优先。"},
+    {id:322,subject:"档案学",type:"多选",score:2,title:"谢伦伯格双重价值论包括（）",options:{A:"原始价值",B:"从属价值",C:"文化价值",D:"情报价值"},answer:["A","B"],analysis:"双重价值论：原始价值（对形成者）、从属价值（对社会）。"},
+    {id:323,subject:"档案法治建设",type:"多选",score:2,title:"档案行政处罚的种类包括（）",options:{A:"警告",B:"罚款",C:"没收违法所得",D:"行政拘留"},answer:["A","B","C"],analysis:"档案行政处罚为警告、罚款、没收，行政拘留由公安机关执行。"},
+    {id:324,subject:"档案工作实务",type:"多选",score:2,title:"会计档案的保管期限分为（）",options:{A:"永久",B:"30年",C:"10年",D:"5年"},answer:["A","B","C"],analysis:"会计档案保管期限：永久、30年、10年三类。"},
+    {id:325,subject:"电子文件归档",type:"多选",score:2,title:"电子档案销毁的要求包括（）",options:{A:"审批授权",B:"登记备案",C:"不可恢复",D:"随意销毁"},answer:["A","B","C"],analysis:"电子档案销毁必须审批、备案、彻底不可恢复，严禁随意销毁。"},
+    {id:326,subject:"档案信息化建设",type:"多选",score:2,title:"档案网络安全的要求包括（）",options:{A:"身份认证",B:"权限管控",C:"日志审计",D:"数据加密"},answer:["A","B","C","D"],analysis:"档案网络安全需认证、权限、审计、加密全方位防护。"},
+    {id:327,subject:"档案事业概论",type:"多选",score:2,title:"档案工作的基本属性包括（）",options:{A:"政治性",B:"人民性",C:"科学性",D:"安全性"},answer:["A","B","C","D"],analysis:"档案工作四大核心属性：政治、人民、科学、安全。"},
+    {id:328,subject:"档案工作实务",type:"多选",score:2,title:"声像档案的载体类型包括（）",options:{A:"照片",B:"录音带",C:"录像带",D:"光盘"},answer:["A","B","C","D"],analysis:"声像档案包含照片、音频、视频、光盘等各类载体。"},
+    {id:329,subject:"档案法治建设",type:"多选",score:2,title:"公民依法享有的档案权利包括（）",options:{A:"利用开放档案",B:"监督档案工作",C:"申请更正错误档案",D:"擅自公布档案"},answer:["A","B","C"],analysis:"公民享有利用、监督、更正权，擅自公布档案属于违法行为。"},
+    {id:330,subject:"档案工作实务",type:"多选",score:2,title:"档案统计的基本要求包括（）",options:{A:"准确性",B:"及时性",C:"科学性",D:"主观性"},answer:["A","B","C"],analysis:"档案统计要求准确、及时、科学，严禁主观随意。"},
+    {id:331,subject:"电子文件归档",type:"多选",score:2,title:"电子文件格式标准化的目的包括（）",options:{A:"长期可读",B:"兼容通用",C:"防止格式过时",D:"缩小存储体积"},answer:["A","B","C"],analysis:"格式标准化核心是长期保存、通用兼容，非压缩体积。"},
+    {id:332,subject:"档案信息化建设",type:"多选",score:2,title:"档案数字化扫描的色彩模式包括（）",options:{A:"黑白二值",B:"灰度",C:"彩色",D:"RGB"},answer:["A","B","C"],analysis:"扫描色彩模式：黑白二值（首选）、灰度、彩色，RGB为色彩空间。"},
+    {id:333,subject:"档案事业概论",type:"多选",score:2,title:"新时代档案工作的目标包括（）",options:{A:"得以保护",B:"得以利用",C:"得以传承",D:"得以销毁"},answer:["A","B","C"],analysis:"档案工作目标：保护、利用、传承、发展，销毁不属于工作目标。"},
+    {id:334,subject:"档案工作实务",type:"多选",score:2,title:"档案移交的要求包括（）",options:{A:"按期移交",B:"完整齐全",C:"手续完备",D:"个人自带"},answer:["A","B","C"],analysis:"档案严禁个人自带，必须按期、完整、规范移交。"},
+    {id:335,subject:"档案法治建设",type:"多选",score:2,title:"档案保密的范围包括（）",options:{A:"国家秘密",B:"工作秘密",C:"商业秘密",D:"个人隐私"},answer:["A","B","C","D"],analysis:"档案保密涵盖国家、工作、商业秘密及个人隐私信息。"},
+    {id:336,subject:"档案工作实务",type:"多选",score:2,title:"档案检索工具的类型包括（）",options:{A:"目录",B:"索引",C:"指南",D:"档案原件"},answer:["A","B","C"],analysis:"检索工具包括目录、索引、指南，原件不属于检索工具。"},
+    {id:337,subject:"电子文件归档",type:"多选",score:2,title:"电子档案与纸质档案的关系包括（）",options:{A:"同等效力",B:"同步归档",C:"互补共存",D:"电子优先"},answer:["A","B","C"],analysis:"法律规定二者同等效力，同步归档、互补共存，无优先级之分。"},
+    {id:338,subject:"档案信息化建设",type:"多选",score:2,title:"数字档案资源的特征包括（）",options:{A:"数字化",B:"网络化",C:"共享化",D:"实体化"},answer:["A","B","C"],analysis:"数字资源无实体化特征，核心是数字、网络、共享。"},
+    {id:339,subject:"档案事业概论",type:"多选",score:2,title:"档案资源建设的要求包括（）",options:{A:"应收尽收",B:"应归尽归",C:"完整齐全",D:"规范标准"},answer:["A","B","C","D"],analysis:"档案资源建设坚持应收尽收、应归尽归、完整规范。"},
+    {id:340,subject:"档案工作实务",type:"多选",score:2,title:"档案装具的选择要求包括（）",options:{A:"符合标准",B:"防虫防潮",C:"牢固耐用",D:"美观奢华"},answer:["A","B","C"],analysis:"装具选择重实用安全，不追求美观奢华。"},
+    {id:341,subject:"档案法治建设",type:"多选",score:2,title:"档案开放审核的内容包括（）",options:{A:"保密审查",B:"隐私审查",C:"价值审查",D:"随意开放"},answer:["A","B","C"],analysis:"开放审核需审查保密、隐私、价值，严禁随意开放。"},
+    {id:342,subject:"档案工作实务",type:"多选",score:2,title:"档案去污的要求包括（）",options:{A:"不损伤原件",B:"温和处理",C:"专业操作",D:"强力清洗"},answer:["A","B","C"],analysis:"档案去污严禁强力清洗，需温和、专业、无损处理。"},
+    {id:343,subject:"电子文件归档",type:"多选",score:2,title:"电子文件形成部门的职责包括（）",options:{A:"质量管控",B:"归档整理",C:"系统维护",D:"永久保管"},answer:["A","B"],analysis:"形成部门负责归档前质量管控、整理，保管由档案部门负责。"},
+    {id:344,subject:"档案信息化建设",type:"多选",score:2,title:"档案数据脱敏的适用场景包括（）",options:{A:"个人信息",B:"商业秘密",C:"公开数据",D:"涉密数据"},answer:["A","B","D"],analysis:"数据脱敏用于保护敏感信息，公开数据无需脱敏。"},
+    {id:345,subject:"档案事业概论",type:"多选",score:2,title:"档案与国家治理的关系包括（）",options:{A:"基础性支撑",B:"凭证性依据",C:"服务性保障",D:"无关联"},answer:["A","B","C"],analysis:"档案是国家治理的基础、凭证、保障，密不可分。"},
+    {id:346,subject:"档案工作实务",type:"多选",score:2,title:"档案展览的类型包括（）",options:{A:"固定展览",B:"临时展览",C:"网上展览",D:"私人展览"},answer:["A","B","C"],analysis:"档案展览无私人展览类型，分为固定、临时、网上展览。"},
+    {id:347,subject:"档案法治建设",type:"多选",score:2,title:"档案行政监督的方式包括（）",options:{A:"日常检查",B:"专项检查",C:"专案调查",D:"群众举报"},answer:["A","B","C"],analysis:"举报是线索来源，行政监督方式为检查、调查。"},
+    {id:348,subject:"档案工作实务",type:"多选",score:2,title:"档案去酸的目的包括（）",options:{A:"延长寿命",B:"中和酸性",C:"延缓老化",D:"美化外观"},answer:["A","B","C"],analysis:"去酸核心是保护档案，非美化外观。"},
+    {id:349,subject:"电子文件归档",type:"多选",score:2,title:"电子档案利用的方式包括（）",options:{A:"在线阅览",B:"下载打印",C:"数据共享",D:"物理借阅"},answer:["A","B","C"],analysis:"电子档案无物理实体，不支持物理借阅。"},
+    {id:350,subject:"档案信息化建设",type:"多选",score:2,title:"档案容灾备份的类型包括（）",options:{A:"本地备份",B:"异地备份",C:"云端备份",D:"随意备份"},answer:["A","B","C"],analysis:"容灾备份为本地、异地、云端，严禁随意备份。"},
+    {id:351,subject:"档案事业概论",type:"多选",score:2,title:"档案学的研究对象包括（）",options:{A:"档案",B:"档案工作",C:"档案事业",D:"档案历史"},answer:["A","B","C","D"],analysis:"档案学研究档案、工作、事业、历史、理论全维度。"},
+    {id:352,subject:"档案工作实务",type:"多选",score:2,title:"档案利用登记的内容包括（）",options:{A:"利用者信息",B:"利用目的",C:"档案信息",D:"家庭信息"},answer:["A","B","C"],analysis:"利用登记不采集家庭隐私信息，仅记录工作相关内容。"},
+    {id:353,subject:"档案法治建设",type:"多选",score:2,title:"《档案法》的立法宗旨包括（）",options:{A:"加强档案管理",B:"规范收集保管",C:"服务经济社会",D:"仅服务档案部门"},answer:["A","B","C"],analysis:"立法宗旨服务全社会，非仅服务档案部门。"},
+    {id:354,subject:"档案工作实务",type:"多选",score:2,title:"档案销毁的要求包括（）",options:{A:"审批备案",B:"监销签字",C:"永久保存清册",D:"随意销毁"},answer:["A","B","C"],analysis:"档案销毁必须审批、监销，清册永久保存，严禁随意销毁。"},
+    {id:355,subject:"电子文件归档",type:"多选",score:2,title:"电子文件真实性的保障措施包括（）",options:{A:"数字签名",B:"日志记录",C:"全程管控",D:"事后修改"},answer:["A","B","C"],analysis:"电子文件严禁事后修改，需全程管控保障真实。"},
+    {id:356,subject:"档案信息化建设",type:"多选",score:2,title:"档案信息系统的功能包括（）",options:{A:"收集整理",B:"保管利用",C:"统计分析",D:"安全防护"},answer:["A","B","C","D"],analysis:"档案系统涵盖管理、利用、统计、安全全功能。"},
+    {id:357,subject:"档案事业概论",type:"多选",score:2,title:"档案工作的双服务方向包括（）",options:{A:"服务党和国家",B:"服务人民群众",C:"服务企业单位",D:"服务国际交流"},answer:["A","B"],analysis:"档案工作核心双服务：服务党和国家、服务人民群众。"},
+    {id:358,subject:"档案工作实务",type:"多选",score:2,title:"档案分类的要求包括（）",options:{A:"客观性",B:"逻辑性",C:"实用性",D:"随意性"},answer:["A","B","C"],analysis:"分类严禁随意，需客观、逻辑、实用。"},
+    {id:359,subject:"档案法治建设",type:"多选",score:2,title:"档案解密的依据包括（）",options:{A:"保密期限",B:"实际情况",C:"利用需求",D:"上级指令"},answer:["A","B","C"],analysis:"解密依据保密期限、实际情况、利用需求，非上级指令。"},
+    {id:360,subject:"档案工作实务",type:"多选",score:2,title:"档案装订的要求包括（）",options:{A:"牢固美观",B:"不损原件",C:"便于翻阅",D:"过度装订"},answer:["A","B","C"],analysis:"装订严禁过度，需牢固、无损、便捷。"},
+    {id:361,subject:"电子文件归档",type:"多选",score:2,title:"电子档案封装的格式包括（）",options:{A:"ZIP",B:"7-ZIP",C:"RAR",D:"加密格式"},answer:["A","B"],analysis:"电子档案封装首选开源无版权的ZIP、7-ZIP格式。"},
+    {id:362,subject:"档案信息化建设",type:"多选",score:2,title:"档案数字水印的作用包括（）",options:{A:"版权保护",B:"溯源追责",C:"防篡改",D:"美化图片"},answer:["A","B","C"],analysis:"数字水印核心是安全防护，非美化图片。"},
+    {id:363,subject:"档案事业概论",type:"多选",score:2,title:"档案的历史作用包括（）",options:{A:"记录历史",B:"佐证历史",C:"传承历史",D:"篡改历史"},answer:["A","B","C"],analysis:"档案是历史原始记录，严禁篡改。"},
+    {id:364,subject:"档案工作实务",type:"多选",score:2,title:"档案检索的性能指标包括（）",options:{A:"查全率",B:"查准率",C:"响应速度",D:"错误率"},answer:["A","B","C"],analysis:"检索核心指标：查全、查准、速度，无错误率指标。"},
+    {id:365,subject:"档案法治建设",type:"多选",score:2,title:"档案服务的原则包括（）",options:{A:"平等利用",B:"依法服务",C:"便民利民",D:"歧视性服务"},answer:["A","B","C"],analysis:"档案服务坚持平等、依法、便民，严禁歧视性服务。"},
+    {id:366,subject:"档案工作实务",type:"多选",score:2,title:"档案库房温湿度的要求包括（）",options:{A:"温度14-24℃",B:"湿度45-60%",C:"恒温恒湿",D:"随意调控"},answer:["A","B","C"],analysis:"库房需恒温恒湿，温度14-24℃，湿度45-60%。"},
+    {id:367,subject:"电子文件归档",type:"多选",score:2,title:"电子文件稿本类型包括（）",options:{A:"草稿",B:"定稿",C:"正本",D:"副本"},answer:["A","B","C","D"],analysis:"电子文件稿本分为草稿、定稿、正本、副本。"},
+    {id:368,subject:"档案信息化建设",type:"多选",score:2,title:"档案数据迁移的目的包括（）",options:{A:"长期可读",B:"系统兼容",C:"设备更新",D:"数据丢失"},answer:["A","B","C"],analysis:"数据迁移为保障安全可读，严禁数据丢失。"},
+    {id:369,subject:"档案事业概论",type:"多选",score:2,title:"档案事业的组成包括（）",options:{A:"业务工作",B:"行政工作",C:"法治建设",D:"教育科研"},answer:["A","B","C","D"],analysis:"档案事业涵盖业务、行政、法治、教育、科研全体系。"},
+    {id:370,subject:"档案工作实务",type:"多选",score:2,title:"档案参考资料的特点包括（）",options:{A:"加工编写",B:"系统整理",C:"直观实用",D:"原文照搬"},answer:["A","B","C"],analysis:"参考资料是加工成果，非原文照搬。"},
+    {id:371,subject:"档案法治建设",type:"多选",score:2,title:"档案违法行为的责任类型包括（）",options:{A:"行政责任",B:"民事责任",C:"刑事责任",D:"无责任"},answer:["A","B","C"],analysis:"档案违法需承担行政、民事、刑事责任。"},
+    {id:372,subject:"档案工作实务",type:"多选",score:2,title:"档案排列的要求包括（）",options:{A:"固定顺序",B:"便于查找",C:"保持联系",D:"随意排列"},answer:["A","B","C"],analysis:"档案排列严禁随意，需固定、便捷、有机联系。"},
+    {id:373,subject:"电子文件归档",type:"多选",score:2,title:"电子档案安全性的要求包括（）",options:{A:"防篡改",B:"防泄露",C:"防丢失",D:"随意访问"},answer:["A","B","C"],analysis:"电子档案严禁随意访问，需三防安全保障。"},
+    {id:374,subject:"档案信息化建设",type:"多选",score:2,title:"档案数字化外包管控包括（）",options:{A:"保密管控",B:"质量管控",C:"安全管控",D:"放任不管"},answer:["A","B","C"],analysis:"外包必须严管保密、质量、安全，严禁放任。"},
+    {id:375,subject:"档案事业概论",type:"多选",score:2,title:"档案与文化建设的关系包括（）",options:{A:"文化载体",B:"文明传承",C:"相互促进",D:"无关联"},answer:["A","B","C"],analysis:"档案是文化核心载体，与文化建设相互促进。"},
+    {id:376,subject:"档案工作实务",type:"多选",score:2,title:"档案鉴定小组的组成包括（）",options:{A:"单位负责人",B:"档案人员",C:"业务人员",D:"无关人员"},answer:["A","B","C"],analysis:"鉴定小组由负责人、档案、业务人员组成，无关人员不得参与。"},
+    {id:377,subject:"档案法治建设",type:"多选",score:2,title:"档案公布权的主体包括（）",options:{A:"档案所有者",B:"档案馆",C:"形成单位",D:"任意个人"},answer:["A","B","C"],analysis:"公布权归所有者、档案馆、形成单位，个人无擅自公布权。"},
+    {id:378,subject:"档案工作实务",type:"多选",score:2,title:"档案防虫防霉的措施包括（）",options:{A:"控制温湿度",B:"放置药剂",C:"定期消杀",D:"敞开放置"},answer:["A","B","C"],analysis:"档案需密封管控，严禁敞开放置。"},
+    {id:379,subject:"电子文件归档",type:"多选",score:2,title:"电子文件去重的依据包括（）",options:{A:"哈希值",B:"内容",C:"名称",D:"大小"},answer:["A","B"],analysis:"电子文件去重核心依据哈希值、文件内容。"},
+    {id:380,subject:"档案信息化建设",type:"多选",score:2,title:"档案用户权限的原则包括（）",options:{A:"最小权限",B:"按需授权",C:"统一管控",D:"最大权限"},answer:["A","B","C"],analysis:"权限管理遵循最小授权、按需分配、统一管控。"},
+    {id:381,subject:"档案事业概论",type:"多选",score:2,title:"档案人才队伍的要求包括（）",options:{A:"专业化",B:"知识化",C:"职业化",D:"随意化"},answer:["A","B","C"],analysis:"档案队伍要求专业、知识、职业，严禁随意化。"},
+    {id:382,subject:"档案工作实务",type:"多选",score:2,title:"档案复制件的效力要求包括（）",options:{A:"与原件一致",B:"单位证明",C:"随意复制",D:"加盖印章"},answer:["A","B","D"],analysis:"复制件需一致、证明、印章才有效，严禁随意复制。"},
+    {id:383,subject:"档案法治建设",type:"多选",score:2,title:"档案工作经费的保障包括（）",options:{A:"财政预算",B:"专款专用",C:"足额保障",D:"随意挪用"},answer:["A","B","C"],analysis:"经费需财政保障、专款专用，严禁挪用。"},
+    {id:384,subject:"档案工作实务",type:"多选",score:2,title:"档案目录的作用包括（）",options:{A:"检索定位",B:"统计管理",C:"展示信息",D:"替代原件"},answer:["A","B","C"],analysis:"目录不能替代原件，核心作用检索、统计、展示。"},
+    {id:385,subject:"电子文件归档",type:"多选",score:2,title:"电子档案移交的介质包括（）",options:{A:"硬盘",B:"光盘",C:"U盘",D:"私人介质"},answer:["A","B"],analysis:"移交介质为标准硬盘、光盘，严禁私人介质。"},
+    {id:386,subject:"档案信息化建设",type:"多选",score:2,title:"档案系统升级的要求包括（）",options:{A:"数据不丢失",B:"业务不中断",C:"兼容历史数据",D:"随意升级"},answer:["A","B","C"],analysis:"系统升级严禁随意，需保障数据、业务、兼容。"},
+    {id:387,subject:"档案事业概论",type:"多选",score:2,title:"档案与国家安全的关系包括（）",options:{A:"安全屏障",B:"保密核心",C:"文化安全",D:"无关联"},answer:["A","B","C"],analysis:"档案事关国家安全、保密、文化安全。"},
+    {id:388,subject:"档案工作实务",type:"多选",score:2,title:"档案利用效果的体现包括（）",options:{A:"解决问题",B:"提高效率",C:"创造效益",D:"无效果"},answer:["A","B","C"],analysis:"档案利用能解决问题、提效、创收，具有实际价值。"},
+    {id:389,subject:"档案法治建设",type:"多选",score:2,title:"档案监督检查的内容包括（）",options:{A:"制度建设",B:"收集保管",C:"利用服务",D:"安全保密"},answer:["A","B","C","D"],analysis:"监督检查涵盖制度、收集、保管、利用、安全全维度。"},
+    {id:390,subject:"档案工作实务",type:"多选",score:2,title:"档案库房选址的要求包括（）",options:{A:"安全隐蔽",B:"环境适宜",C:"交通便利",D:"靠近火源"},answer:["A","B","C"],analysis:"库房选址远离火源，需安全、适宜、便利。"},
+    {id:391,subject:"电子文件归档",type:"多选",score:2,title:"电子文件管理系统的模块包括（）",options:{A:"归档模块",B:"检索模块",C:"保管模块",D:"利用模块"},answer:["A","B","C","D"],analysis:"电子系统涵盖归档、检索、保管、利用全模块。"},
+    {id:392,subject:"档案信息化建设",type:"多选",score:2,title:"档案数据质量的要求包括（）",options:{A:"准确完整",B:"规范标准",C:"一致可用",D:"错误混乱"},answer:["A","B","C"],analysis:"数据要求准确、规范、一致，严禁错误混乱。"},
+    {id:393,subject:"档案事业概论",type:"多选",score:2,title:"档案工作的基本矛盾包括（）",options:{A:"保管与利用",B:"保密与开放",C:"传统与现代",D:"无矛盾"},answer:["A","B","C"],analysis:"档案工作核心矛盾：保管利用、保密开放、传统现代。"},
+    {id:394,subject:"档案工作实务",type:"多选",score:2,title:"档案统计分析的目的包括（）",options:{A:"掌握情况",B:"发现问题",C:"指导工作",D:"随意统计"},answer:["A","B","C"],analysis:"统计分析为科学决策服务，严禁随意统计。"},
+    {id:395,subject:"档案法治建设",type:"多选",score:2,title:"向档案馆捐赠档案的权利包括（）",options:{A:"优先利用",B:"限制利用范围",C:"所有权",D:"修改权"},answer:["A","B"],analysis:"捐赠者享有优先利用、限制范围权，无所有权、修改权。"},
+    {id:396,subject:"档案工作实务",type:"多选",score:2,title:"档案修复材料的要求包括（）",options:{A:"无害性",B:"兼容性",C:"可逆性",D:"腐蚀性"},answer:["A","B","C"],analysis:"修复材料必须无害、兼容、可逆，严禁腐蚀性。"},
+    {id:397,subject:"电子文件归档",type:"多选",score:2,title:"电子档案长期保存的风险包括（）",options:{A:"格式过时",B:"介质损坏",C:"系统兼容",D:"永久稳定"},answer:["A","B","C"],analysis:"长期保存面临格式、介质、系统风险，无永久稳定。"},
+    {id:398,subject:"档案信息化建设",type:"多选",score:2,title:"档案网络服务的目标包括（）",options:{A:"便捷利用",B:"安全可控",C:"资源共享",D:"随意访问"},answer:["A","B","C"],analysis:"网络服务需便捷、安全、共享，严禁随意访问。"},
+    {id:399,subject:"档案事业概论",type:"多选",score:2,title:"档案学的基础理论包括（）",options:{A:"来源原则",B:"文件生命周期",C:"档案价值论",D:"利用理论"},answer:["A","B","C"],analysis:"档案学三大基础理论：来源、生命周期、价值论。"},
+    {id:400,subject:"档案工作实务",type:"多选",score:2,title:"档案保管期限的类型包括（）",options:{A:"永久",B:"30年",C:"10年",D:"5年"},answer:["A","B","C"],analysis:"档案保管期限分为永久、30年、10年三类。"},
+    {id:401,subject:"档案法治建设",type:"多选",score:2,title:"档案密级的划分包括（）",options:{A:"绝密",B:"机密",C:"秘密",D:"公开"},answer:["A","B","C"],analysis:"国家秘密密级：绝密、机密、秘密三级。"},
+    {id:402,subject:"档案工作实务",type:"多选",score:2,title:"档案检索语言的要求包括（）",options:{A:"专指性",B:"通用性",C:"稳定性",D:"随意性"},answer:["A","B","C"],analysis:"检索语言需专指、通用、稳定，严禁随意。"},
+    {id:403,subject:"电子文件归档",type:"多选",score:2,title:"电子文件形成过程包括（）",options:{A:"起草",B:"审核",C:"签发",D:"印刷"},answer:["A","B","C"],analysis:"电子文件无印刷环节，形成过程：起草、审核、签发。"},
+    {id:404,subject:"档案信息化建设",type:"多选",score:2,title:"档案存储介质的类型包括（）",options:{A:"硬盘",B:"光盘",C:"磁带",D:"私人U盘"},answer:["A","B","C"],analysis:"专业存储为硬盘、光盘、磁带，禁用私人U盘。"},
+    {id:405,subject:"档案事业概论",type:"多选",score:2,title:"档案的社会价值包括（）",options:{A:"资政育人",B:"服务人民",C:"传承文明",D:"无价值"},answer:["A","B","C"],analysis:"档案社会价值：资政、为民、传承文明。"},
+    {id:406,subject:"档案工作实务",type:"多选",score:2,title:"档案移交清册的份数包括（）",options:{A:"交接双方各一份",B:"存档一份",C:"随意份数",D:"仅一份"},answer:["A","B"],analysis:"移交清册一式三份，双方各执一份，存档一份。"},
+    {id:407,subject:"档案法治建设",type:"多选",score:2,title:"档案行政责任的主体包括（）",options:{A:"单位",B:"工作人员",C:"责任人",D:"普通公民"},answer:["A","B","C"],analysis:"行政责任主体为单位、工作人员、责任人，非普通公民。"},
+    {id:408,subject:"档案工作实务",type:"多选",score:2,title:"档案分类方案的要求包括（）",options:{A:"稳定性",B:"实用性",C:"逻辑性",D:"随意变更"},answer:["A","B","C"],analysis:"分类方案需稳定、实用、逻辑，严禁随意变更。"},
+    {id:409,subject:"电子文件归档",type:"多选",score:2,title:"电子档案原始性的体现包括（）",options:{A:"内容真实",B:"元数据完整",C:"过程真实",D:"随意修改"},answer:["A","B","C"],analysis:"原始性要求内容、元数据、过程真实，严禁修改。"},
+    {id:410,subject:"档案信息化建设",type:"多选",score:2,title:"档案数字化加工人员要求包括（）",options:{A:"保密培训",B:"技能培训",C:"持证上岗",D:"随意上岗"},answer:["A","B","C"],analysis:"加工人员需培训、持证，严禁随意上岗。"},
+    {id:411,subject:"档案事业概论",type:"多选",score:2,title:"我国近代档案学的代表人物包括（）",options:{A:"滕固",B:"何鲁成",C:"周连宽",D:"程长源"},answer:["A","B","C","D"],analysis:"四位均为我国近代档案学创始人代表。"},
+    {id:412,subject:"档案工作实务",type:"多选",score:2,title:"档案与公文的区别包括（）",options:{A:"现行效用",B:"形成时间",C:"保管要求",D:"无区别"},answer:["A","B","C"],analysis:"档案与公文在效用、时间、保管上均有区别。"},
+    {id:413,subject:"档案法治建设",type:"多选",score:2,title:"档案法规定的档案范畴包括（）",options:{A:"文字",B:"图片",C:"音频",D:"视频"},answer:["A","B","C","D"],analysis:"档案涵盖各类对国家社会有价值的记录载体。"},
+    {id:414,subject:"档案工作实务",type:"多选",score:2,title:"档案保护技术的研究内容包括（）",options:{A:"损毁原因",B:"防护方法",C:"修复技术",D:"随意处置"},answer:["A","B","C"],analysis:"保护技术研究损毁、防护、修复，严禁随意处置。"},
+    {id:415,subject:"电子文件归档",type:"多选",score:2,title:"电子文件物理格式的含义包括（）",options:{A:"存储结构",B:"编码方式",C:"打开方式",D:"编辑方式"},answer:["A","B"],analysis:"物理格式指数据存储结构、编码方式。"},
+    {id:416,subject:"档案信息化建设",type:"多选",score:2,title:"档案数据共享的前提包括（）",options:{A:"安全可控",B:"保密审查",C:"隐私保护",D:"随意共享"},answer:["A","B","C"],analysis:"数据共享需安全、审查、保护隐私，严禁随意共享。"},
+    {id:417,subject:"档案事业概论",type:"多选",score:2,title:"档案工作的根本任务包括（）",options:{A:"科学管理档案",B:"维护档案安全",C:"开发利用档案",D:"随意处置档案"},answer:["A","B","C"],analysis:"根本任务：科学管理、维护安全、开发利用。"},
+    {id:418,subject:"档案工作实务",type:"多选",score:2,title:"档案查准率的含义包括（）",options:{A:"相关档案/检索总数",B:"精准度",C:"检索效率",D:"全部相关/检索数"},answer:["A","B"],analysis:"查准率=检索相关数/检索总数，衡量检索精准度。"},
+    {id:419,subject:"档案法治建设",type:"多选",score:2,title:"档案追诉时效的规定包括（）",options:{A:"2年",B:"自行为发生日",C:"5年",D:"自发现日"},answer:["A","B"],analysis:"档案行政处罚追诉时效为2年，自行为发生之日起计算。"},
+    {id:420,subject:"档案工作实务",type:"多选",score:2,title:"档案查全率的含义包括（）",options:{A:"检出相关/全部相关",B:"覆盖率",C:"精准度",D:"检索速度"},answer:["A","B"],analysis:"查全率=检出相关/全部相关，衡量检索覆盖率。"},
+    {id:421,subject:"电子文件归档",type:"多选",score:2,title:"电子档案管理的责任主体包括（）",options:{A:"形成单位",B:"档案馆",C:"主管部门",D:"个人"},answer:["A","B","C"],analysis:"责任主体为形成单位、档案馆、主管部门，非个人。"},
+    {id:422,subject:"档案信息化建设",type:"多选",score:2,title:"档案信息系统等级保护的责任主体包括（）",options:{A:"运营单位",B:"使用单位",C:"监管单位",D:"个人"},answer:["A","B"],analysis:"等保责任主体为系统运营、使用单位。"},
+    {id:423,subject:"档案事业概论",type:"多选",score:2,title:"档案工作的政治性体现在（）",options:{A:"党统一领导",B:"服务大局",C:"保密安全",D:"自主管理"},answer:["A","B","C"],analysis:"政治性：党的领导、服务大局、保密安全。"},
+    {id:424,subject:"档案工作实务",type:"多选",score:2,title:"档案编研的目的包括（）",options:{A:"深度开发",B:"方便利用",C:"传播文化",D:"随意编写"},answer:["A","B","C"],analysis:"编研目的是开发、利用、传播，严禁随意编写。"},
+    {id:425,subject:"档案法治建设",type:"多选",score:2,title:"档案工作的领导体制包括（）",options:{A:"党统一领导",B:"统一管理",C:"分级负责",D:"分散管理"},answer:["A","B","C"],analysis:"体制：党统一领导、统一管理、分级负责。"},
+    {id:426,subject:"档案工作实务",type:"多选",score:2,title:"档案安全的核心要求包括（）",options:{A:"实体安全",B:"信息安全",C:"保密安全",D:"随意开放"},answer:["A","B","C"],analysis:"档案安全涵盖实体、信息、保密，严禁随意开放。"},
+    {id:427,subject:"电子文件归档",type:"多选",score:2,title:"电子文件采集的内容包括（）",options:{A:"文件内容",B:"元数据",C:"目录数据",D:"无关信息"},answer:["A","B","C"],analysis:"采集内容：文件、元数据、目录，不采集无关信息。"},
+    {id:428,subject:"档案信息化建设",type:"多选",score:2,title:"档案数字化成果的格式要求包括（）",options:{A:"通用标准",B:"长期可读",C:"非加密",D:"专用格式"},answer:["A","B","C"],analysis:"成果需通用、长期、非加密，禁用专用格式。"},
+    {id:429,subject:"档案事业概论",type:"多选",score:2,title:"档案高质量发展的核心包括（）",options:{A:"依法管档",B:"资源建设",C:"服务人民",D:"安全发展"},answer:["A","B","C","D"],analysis:"高质量发展：依法、资源、服务、安全四大核心。"},
+    {id:430,subject:"档案工作实务",type:"多选",score:2,title:"档案管理的核心环节包括（）",options:{A:"收集",B:"整理",C:"保管",D:"利用"},answer:["A","B","C","D"],analysis:"档案管理四大核心环节：收集、整理、保管、利用。"},
+    {id:431,subject:"档案法治建设",type:"多选",score:2,title:"档案利用审批的依据包括（）",options:{A:"密级",B:"开放范围",C:"管理规定",D:"随意审批"},answer:["A","B","C"],analysis:"审批依据密级、范围、规定，严禁随意审批。"},
+    {id:432,subject:"档案工作实务",type:"多选",score:2,title:"档案库房安全检查的内容包括（）",options:{A:"防火",B:"防盗",C:"防水",D:"防鼠"},answer:["A","B","C","D"],analysis:"库房安全检查涵盖八防全内容。"},
+    {id:433,subject:"电子文件归档",type:"多选",score:2,title:"电子档案格式转换的要求包括（）",options:{A:"内容不变",B:"格式标准",C:"长期可读",D:"随意转换"},answer:["A","B","C"],analysis:"格式转换需保真、标准、可读，严禁随意转换。"},
+    {id:434,subject:"档案信息化建设",type:"多选",score:2,title:"档案元数据管理的要求包括（）",options:{A:"同步采集",B:"完整准确",C:"长期保存",D:"随意修改"},answer:["A","B","C"],analysis:"元数据需同步、完整、长期保存，严禁随意修改。"},
+ {id:435,subject:"档案事业概论",type:"多选",score:2,title:"档案的人民性体现在（）",options:{A:"为民服务",B:"开放共享",C:"便民利民",D:"封闭管理"},answer:["A","B","C"],analysis:"人民性：为民、共享、便民，反对封闭管理。"},
+    {id:436,subject:"档案工作实务",type:"多选",score:2,title:"档案卷内目录的内容包括（）",options:{A:"件号",B:"题名",C:"日期",D:"全文内容"},answer:["A","B","C"],analysis:"卷内目录不含全文内容，记录件号、题名、日期等。"},
+    {id:437,subject:"档案法治建设",type:"多选",score:2,title:"档案保密的核心要求包括（）",options:{A:"定密规范",B:"知悉范围",C:"定期解密",D:"随意公开"},answer:["A","B","C"],analysis:"保密要求定密、控范围、解密，严禁随意公开。"},
+    {id:438,subject:"档案工作实务",type:"多选",score:2,title:"档案装具排列的要求包括（）",options:{A:"整齐有序",B:"利于通风",C:"方便取用",D:"随意排列"},answer:["A","B","C"],analysis:"装具排列需整齐、通风、便捷，严禁随意。"},
+    {id:439,subject:"电子文件归档",type:"多选",score:2,title:"电子文件管理的目标包括（）",options:{A:"真实完整",B:"可用安全",C:"规范标准",D:"随意管理"},answer:["A","B","C"],analysis:"管理目标：真实、完整、可用、安全、规范。"},
+    {id:440,subject:"档案信息化建设",type:"多选",score:2,title:"档案数字资源长期保存的策略包括（）",options:{A:"标准格式",B:"定期迁移",C:"多副本",D:"随意保存"},answer:["A","B","C"],analysis:"长期保存需标准、迁移、多副本，严禁随意。"},
+    {id:441,subject:"档案事业概论",type:"多选",score:2,title:"国际档案日的相关信息包括（）",options:{A:"6月9日",B:"ICA设立",C:"2007年",D:"1950年"},answer:["A","B","C"],analysis:"国际档案日6月9日，ICA2007年设立。"},
+    {id:442,subject:"档案工作实务",type:"多选",score:2,title:"档案利用收费的依据包括（）",options:{A:"国家规定",B:"价格主管部门",C:"随意收费",D:"免费服务"},answer:["A","B"],analysis:"收费严格按国家、价格部门规定，严禁随意。"},
+    {id:443,subject:"档案法治建设",type:"多选",score:2,title:"档案主管部门的职权包括（）",options:{A:"行政处罚",B:"行政监督",C:"行政许可",D:"档案所有权"},answer:["A","B","C"],analysis:"主管部门行使监管处罚权，无档案所有权。"},
+    {id:444,subject:"档案工作实务",type:"多选",score:2,title:"档案修裱的技术包括（）",options:{A:"托裱法",B:"修补法",C:"去污法",D:"撕裂法"},answer:["A","B","C"],analysis:"修裱技术：托裱、修补、去污，严禁撕裂。"},
+    {id:445,subject:"电子文件归档",type:"多选",score:2,title:"电子档案安全的技术包括（）",options:{A:"加密",B:"认证",C:"审计",D:"随意访问"},answer:["A","B","C"],analysis:"安全技术：加密、认证、审计，严禁随意访问。"},
+    {id:446,subject:"档案信息化建设",type:"多选",score:2,title:"档案网络安全的措施包括（）",options:{A:"防火墙",B:"杀毒软件",C:"入侵检测",D:"无防护"},answer:["A","B","C"],analysis:"网络安全需防火墙、杀毒、检测，严禁无防护。"},
+    {id:447,subject:"档案事业概论",type:"多选",score:2,title:"档案工作的科学性体现在（）",options:{A:"标准规范",B:"技术支撑",C:"科学管理",D:"随意操作"},answer:["A","B","C"],analysis:"科学性：标准、技术、科学管理，严禁随意。"},
+    {id:448,subject:"档案工作实务",type:"多选",score:2,title:"档案目录数据库的要求包括（）",options:{A:"著录规范",B:"数据准确",C:"检索便捷",D:"错误混乱"},answer:["A","B","C"],analysis:"数据库要求规范、准确、便捷，严禁错误。"},
+    {id:449,subject:"档案法治建设",type:"多选",score:2,title:"档案违法行为造成损失的责任包括（）",options:{A:"民事赔偿",B:"行政处分",C:"刑事责任",D:"无责任"},answer:["A","B","C"],analysis:"造成损失需承担民事、行政、刑事责任。"},
+    {id:450,subject:"档案工作实务",type:"多选",score:2,title:"档案整理的最终目的包括（）",options:{A:"便于保管",B:"便于利用",C:"科学规范",D:"美观整齐"},answer:["A","B","C"],analysis:"整理目的：保管、利用、规范，美观非核心目的。"},
+    {id:451,subject:"档案事业概论",type:"判断",score:1,title:"档案的本质属性是原始记录性。",options:{A:"对",B:"错"},answer:["A"],analysis:"原始记录性是档案区别于其他文献的根本特征。"},
+    {id:452,subject:"档案法治建设",type:"判断",score:1,title:"2020年修订的《档案法》明确电子档案与纸质档案同等效力。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》第三十七条法定同等效力。"},
+    {id:453,subject:"档案工作实务",type:"判断",score:1,title:"归档文件整理以卷为基本单位。",options:{A:"对",B:"错"},answer:["B"],analysis:"现行整理规则以**件**为基本单位。"},
+    {id:454,subject:"电子文件归档",type:"判断",score:1,title:"电子文件无需归档元数据。",options:{A:"对",B:"错"},answer:["B"],analysis:"元数据必须与电子文件同步归档。"},
+    {id:455,subject:"档案信息化建设",type:"判断",score:1,title:"档案数字化扫描分辨率不低于200dpi。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案数字化国家标准最低要求。"},
+    {id:456,subject:"档案工作实务",type:"判断",score:1,title:"档案库房八防包含防复制。",options:{A:"对",B:"错"},answer:["B"],analysis:"八防无防复制，为防火、防水等八项。"},
+    {id:457,subject:"档案学",type:"判断",score:1,title:"来源原则是档案整理的核心原则。",options:{A:"对",B:"错"},answer:["A"],analysis:"来源原则是档案学核心基础理论。"},
+    {id:458,subject:"档案事业概论",type:"判断",score:1,title:"我国档案工作实行统一领导、分级管理。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》规定的基本原则。"},
+    {id:459,subject:"档案法治建设",type:"判断",score:1,title:"公民可以擅自公布未开放档案。",options:{A:"对",B:"错"},answer:["B"],analysis:"擅自公布档案属于违法行为。"},
+    {id:460,subject:"档案工作实务",type:"判断",score:1,title:"档案销毁清册需要永久保管。",options:{A:"对",B:"错"},answer:["A"],analysis:"销毁清册、审批文件永久保存备查。"},
+    {id:461,subject:"电子文件归档",type:"判断",score:1,title:"电子档案销毁可以随意进行。",options:{A:"对",B:"错"},answer:["B"],analysis:"电子档案销毁必须审批、备案、不可恢复。"},
+    {id:462,subject:"档案信息化建设",type:"判断",score:1,title:"档案数据必须进行异地备份。",options:{A:"对",B:"错"},answer:["A"],analysis:"数据安全核心要求：异地、多套、定期备份。"},
+    {id:463,subject:"档案工作实务",type:"判断",score:1,title:"人事档案可以由个人自带转递。",options:{A:"对",B:"错"},answer:["B"],analysis:"人事档案必须机要转递，严禁个人自带。"},
+    {id:464,subject:"外国档案管理",type:"判断",score:1,title:"国际档案日是每年6月9日。",options:{A:"对",B:"错"},answer:["A"],analysis:"ICA2007年确立6月9日为国际档案日。"},
+    {id:465,subject:"档案法治建设",type:"判断",score:1,title:"档案行政处罚追诉时效为2年。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法实施办法》规定时效2年。"},
+    {id:466,subject:"档案工作实务",type:"判断",score:1,title:"会计凭证保管期限为30年。",options:{A:"对",B:"错"},answer:["A"],analysis:"会计档案管理办法法定保管期限。"},
+    {id:467,subject:"档案事业概论",type:"判断",score:1,title:"档案工作的根本目的是便于利用。",options:{A:"对",B:"错"},answer:["A"],analysis:"收集、整理、保管最终都是为了利用。"},
+    {id:468,subject:"档案工作实务",type:"判断",score:1,title:"档案修复可以损伤档案原件。",options:{A:"对",B:"错"},answer:["B"],analysis:"修复核心原则：不损伤原件、最小干预。"},
+    {id:469,subject:"电子文件归档",type:"判断",score:1,title:"电子档案四性检测是移交必备环节。",options:{A:"对",B:"错"},answer:["A"],analysis:"真实性、完整性、可用性、安全性必检。"},
+    {id:470,subject:"档案信息化建设",type:"判断",score:1,title:"JPG格式适合档案长期保存。",options:{A:"对",B:"错"},answer:["B"],analysis:"JPG有损压缩，不适合长期保存。"},
+    {id:471,subject:"档案事业概论",type:"判断",score:1,title:"档案馆是档案机构的主体。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案馆是集中保管档案的核心机构。"},
+    {id:472,subject:"档案法治建设",type:"判断",score:1,title:"档案开放期限为自形成之日起25年。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》规定县级以上档案馆满25年开放。"},
+    {id:473,subject:"档案工作实务",type:"判断",score:1,title:"档案分类可以随意进行。",options:{A:"对",B:"错"},answer:["B"],analysis:"分类需遵循客观、逻辑、实用原则。"},
+    {id:474,subject:"电子文件归档",type:"判断",score:1,title:"电子文件管理遵循前端控制原则。",options:{A:"对",B:"错"},answer:["A"],analysis:"前端控制、全程管理是核心原则。"},
+    {id:475,subject:"档案信息化建设",type:"判断",score:1,title:"数字档案室适用于各级机关单位。",options:{A:"对",B:"错"},answer:["A"],analysis:"数字档案室是机关档案管理标准模式。"},
+    {id:476,subject:"档案工作实务",type:"判断",score:1,title:"档号具有唯一性。",options:{A:"对",B:"错"},answer:["A"],analysis:"档号是档案唯一标识，不得重复。"},
+    {id:477,subject:"档案学",type:"判断",score:1,title:"谢伦伯格提出双重价值论。",options:{A:"对",B:"错"},answer:["A"],analysis:"原始价值+从属价值双重价值理论。"},
+    {id:478,subject:"档案法治建设",type:"判断",score:1,title:"档案工作人员负有保密义务。",options:{A:"对",B:"错"},answer:["A"],analysis:"保密是档案人员的法定义务。"},
+    {id:479,subject:"档案工作实务",type:"判断",score:1,title:"档案利用可以出售档案原件。",options:{A:"对",B:"错"},answer:["B"],analysis:"出售档案属于严重违法行为。"},
+    {id:480,subject:"电子文件归档",type:"判断",score:1,title:"电子档案无物理借阅方式。",options:{A:"对",B:"错"},answer:["A"],analysis:"电子档案为数字形式，仅支持在线利用。"},
+    {id:481,subject:"档案事业概论",type:"判断",score:1,title:"档案工作坚持党统一领导。",options:{A:"对",B:"错"},answer:["A"],analysis:"党的领导是档案工作根本原则。"},
+    {id:482,subject:"档案工作实务",type:"判断",score:1,title:"档案库房温度控制在14-24℃。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案库房温湿度国家标准。"},
+    {id:483,subject:"档案法治建设",type:"判断",score:1,title:"捐赠档案者享有优先利用权。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》赋予捐赠者优先利用权利。"},
+    {id:484,subject:"档案工作实务",type:"判断",score:1,title:"科技档案最显著特点是成套性。",options:{A:"对",B:"错"},answer:["A"],analysis:"成套性是科技档案核心特征。"},
+    {id:485,subject:"电子文件归档",type:"判断",score:1,title:"数字签名保障电子档案真实性。",options:{A:"对",B:"错"},answer:["A"],analysis:"数字签名是法定真实性保障技术。"},
+    {id:486,subject:"档案信息化建设",type:"判断",score:1,title:"档案数字化外包无需保密管控。",options:{A:"对",B:"错"},answer:["B"],analysis:"外包必须严格保密、安全、质量管控。"},
+    {id:487,subject:"档案事业概论",type:"判断",score:1,title:"档案是国家重要信息资源。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》明确定位档案为重要信息资源。"},
+    {id:488,subject:"档案工作实务",type:"判断",score:1,title:"档案移交清册一式三份。",options:{A:"对",B:"错"},answer:["A"],analysis:"双方各执一份，存档一份，共三份。"},
+    {id:489,subject:"档案法治建设",type:"判断",score:1,title:"擅自抄录档案属于违法行为。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》禁止擅自提供、抄录、复制档案。"},
+    {id:490,subject:"档案工作实务",type:"判断",score:1,title:"档案统计要求准确、及时、科学。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案统计工作三大基本要求。"},
+    {id:491,subject:"电子文件归档",type:"判断",score:1,title:"电子文件形成部门负责归档质量管控。",options:{A:"对",B:"错"},answer:["A"],analysis:"形成部门是电子文件质量第一责任人。"},
+    {id:492,subject:"档案信息化建设",type:"判断",score:1,title:"档案数据脱敏用于保护个人隐私。",options:{A:"对",B:"错"},answer:["A"],analysis:"脱敏核心目的是隐藏敏感信息、保护隐私。"},
+    {id:493,subject:"档案事业概论",type:"判断",score:1,title:"档案工作三大体系：资源、利用、安全。",options:{A:"对",B:"错"},answer:["A"],analysis:"国家档案工作三大体系建设要求。"},
+    {id:494,subject:"档案工作实务",type:"判断",score:1,title:"档案装订核心要求是不损坏原件。",options:{A:"对",B:"错"},answer:["A"],analysis:"装订以保护原件为第一原则。"},
+    {id:495,subject:"档案法治建设",type:"判断",score:1,title:"档案主管部门拥有档案所有权。",options:{A:"对",B:"错"},answer:["B"],analysis:"主管部门行使监管权，无所有权。"},
+    {id:496,subject:"档案工作实务",type:"判断",score:1,title:"查准率衡量检索的精准度。",options:{A:"对",B:"错"},answer:["A"],analysis:"查准率=相关档案/检索总数。"},
+    {id:497,subject:"电子文件归档",type:"判断",score:1,title:"ZIP是电子档案封装首选格式。",options:{A:"对",B:"错"},answer:["A"],analysis:"ZIP开源无版权，标准封装格式。"},
+    {id:498,subject:"档案信息化建设",type:"判断",score:1,title:"档案数据迁移目的是长期可读。",options:{A:"对",B:"错"},answer:["A"],analysis:"迁移适配新系统，保障长期可用。"},
+    {id:499,subject:"档案事业概论",type:"判断",score:1,title:"档案工作的人民性是根本属性。",options:{A:"对",B:"错"},answer:["A"],analysis:"为民服务、开放共享是人民性核心。"},
+    {id:500,subject:"档案工作实务",type:"判断",score:1,title:"档案去酸可以延长档案寿命。",options:{A:"对",B:"错"},answer:["A"],analysis:"去酸中和酸性，延缓纸张老化。"},
+    {id:501,subject:"档案法治建设",type:"判断",score:1,title:"档案保密范围包含个人隐私。",options:{A:"对",B:"错"},answer:["A"],analysis:"保密涵盖国家秘密、工作秘密、隐私。"},
+    {id:502,subject:"档案工作实务",type:"判断",score:1,title:"档案检索工具包含目录、索引、指南。",options:{A:"对",B:"错"},answer:["A"],analysis:"三大标准档案检索工具。"},
+    {id:503,subject:"电子文件归档",type:"判断",score:1,title:"电子文件稿本包含草稿、定稿、正本、副本。",options:{A:"对",B:"错"},answer:["A"],analysis:"电子文件标准稿本分类。"},
+    {id:504,subject:"档案信息化建设",type:"判断",score:1,title:"数字水印用于档案版权保护。",options:{A:"对",B:"错"},answer:["A"],analysis:"水印核心作用：版权、溯源、防篡改。"},
+    {id:505,subject:"档案事业概论",type:"判断",score:1,title:"滕固是我国近代档案学创始人。",options:{A:"对",B:"错"},answer:["A"],analysis:"滕固开创中国近代档案学研究。"},
+    {id:506,subject:"档案工作实务",type:"判断",score:1,title:"档案排列需保持文件有机联系。",options:{A:"对",B:"错"},answer:["A"],analysis:"排列核心原则：固定顺序、保持联系。"},
+    {id:507,subject:"档案法治建设",type:"判断",score:1,title:"档案解密核心依据是保密期限。",options:{A:"对",B:"错"},answer:["A"],analysis:"到期依法解密，期限是核心依据。"},
+    {id:508,subject:"档案工作实务",type:"判断",score:1,title:"档案鉴定小组由多部门人员组成。",options:{A:"对",B:"错"},answer:["A"],analysis:"负责人、档案、业务人员共同组成。"},
+    {id:509,subject:"电子文件归档",type:"判断",score:1,title:"哈希值是电子文件去重核心依据。",options:{A:"对",B:"错"},answer:["A"],analysis:"哈希值唯一标识文件内容。"},
+    {id:510,subject:"档案信息化建设",type:"判断",score:1,title:"档案用户权限遵循最小授权原则。",options:{A:"对",B:"错"},answer:["A"],analysis:"最小权限是权限管理核心原则。"},
+    {id:511,subject:"档案事业概论",type:"判断",score:1,title:"档案工作基本矛盾是保管与利用。",options:{A:"对",B:"错"},answer:["A"],analysis:"安全保管与社会利用是核心矛盾。"},
+    {id:512,subject:"档案工作实务",type:"判断",score:1,title:"档案复制件经证明与原件一致有效力。",options:{A:"对",B:"错"},answer:["A"],analysis:"合法复制件具有相应法律效力。"},
+    {id:513,subject:"档案法治建设",type:"判断",score:1,title:"档案工作经费列入同级财政预算。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》法定经费财政保障。"},
+    {id:514,subject:"档案工作实务",type:"判断",score:1,title:"档案防虫需要定期消杀。",options:{A:"对",B:"错"},answer:["A"],analysis:"物理+药剂+消杀综合防虫。"},
+    {id:515,subject:"电子文件归档",type:"判断",score:1,title:"电子档案移交介质为私人U盘。",options:{A:"对",B:"错"},answer:["B"],analysis:"禁用私人介质，使用标准硬盘、光盘。"},
+    {id:516,subject:"档案信息化建设",type:"判断",score:1,title:"档案系统升级需保障数据不丢失。",options:{A:"对",B:"错"},answer:["A"],analysis:"升级核心要求：数据、业务、兼容保障。"},
+    {id:517,subject:"档案事业概论",type:"判断",score:1,title:"档案是文化传承的重要载体。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案承载历史文明，是文化核心载体。"},
+    {id:518,subject:"档案工作实务",type:"判断",score:1,title:"档案利用登记不采集家庭信息。",options:{A:"对",B:"错"},answer:["A"],analysis:"仅记录工作相关信息，保护隐私。"},
+    {id:519,subject:"档案法治建设",type:"判断",score:1,title:"档案违法行为需承担法律责任。",options:{A:"对",B:"错"},answer:["A"],analysis:"行政、民事、刑事责任三重追责。"},
+    {id:520,subject:"档案工作实务",type:"判断",score:1,title:"档案库房选址远离火源、水源。",options:{A:"对",B:"错"},answer:["A"],analysis:"库房安全选址核心要求。"},
+    {id:521,subject:"电子文件归档",type:"判断",score:1,title:"电子文件管理系统核心模块是归档。",options:{A:"对",B:"错"},answer:["A"],analysis:"归档模块是系统核心功能。"},
+    {id:522,subject:"档案信息化建设",type:"判断",score:1,title:"档案数据质量要求准确完整。",options:{A:"对",B:"错"},answer:["A"],analysis:"数据质量核心标准：准确、完整、规范。"},
+    {id:523,subject:"档案事业概论",type:"判断",score:1,title:"档案学是交叉学科。",options:{A:"对",B:"错"},answer:["A"],analysis:"融合社会、自然、技术科学的交叉学科。"},
+    {id:524,subject:"档案工作实务",type:"判断",score:1,title:"档案利用效果能解决实际问题。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案利用具有实际工作价值。"},
+    {id:525,subject:"档案法治建设",type:"判断",score:1,title:"公民依法享有开放档案利用权。",options:{A:"对",B:"错"},answer:["A"],analysis:"《档案法》赋予公民平等利用权。"},
+    {id:526,subject:"档案工作实务",type:"判断",score:1,title:"档案修复材料必须可逆无害。",options:{A:"对",B:"错"},answer:["A"],analysis:"修复材料三大要求：无害、兼容、可逆。"},
+    {id:527,subject:"电子文件归档",type:"判断",score:1,title:"电子档案长期保存面临格式过时风险。",options:{A:"对",B:"错"},answer:["A"],analysis:"格式、介质、系统是三大长期保存风险。"},
+    {id:528,subject:"档案信息化建设",type:"判断",score:1,title:"档案网络服务需安全可控。",options:{A:"对",B:"错"},answer:["A"],analysis:"安全是网络服务的前提。"},
+    {id:529,subject:"档案事业概论",type:"判断",score:1,title:"档案工作的科学性要求标准规范。",options:{A:"对",B:"错"},answer:["A"],analysis:"科学管理、标准规范是基本要求。"},
+    {id:530,subject:"档案工作实务",type:"判断",score:1,title:"档案卷内目录不包含档案全文。",options:{A:"对",B:"错"},answer:["A"],analysis:"目录仅记录检索信息，不含全文。"},
+    {id:531,subject:"档案法治建设",type:"判断",score:1,title:"档案监督检查包含安全保密内容。",options:{A:"对",B:"错"},answer:["A"],analysis:"监督检查全覆盖档案全流程。"},
+    {id:532,subject:"档案工作实务",type:"判断",score:1,title:"档案装具排列利于通风和取用。",options:{A:"对",B:"错"},answer:["A"],analysis:"装具排列三大要求：整齐、通风、便捷。"},
+    {id:533,subject:"电子文件归档",type:"判断",score:1,title:"电子文件管理目标是真实安全可用。",options:{A:"对",B:"错"},answer:["A"],analysis:"电子文件管理法定目标。"},
+    {id:534,subject:"档案信息化建设",type:"判断",score:1,title:"档案长期保存需多副本存储。",options:{A:"对",B:"错"},answer:["A"],analysis:"多副本、异地、迁移是保存核心策略。"},
+    {id:535,subject:"档案事业概论",type:"判断",score:1,title:"档案高质量发展核心是服务人民。",options:{A:"对",B:"错"},answer:["A"],analysis:"以人民为中心是高质量发展核心。"},
+    {id:536,subject:"档案工作实务",type:"判断",score:1,title:"收集是档案管理的首要环节。",options:{A:"对",B:"错"},answer:["A"],analysis:"收集是起点，决定档案资源质量。"},
+    {id:537,subject:"档案法治建设",type:"判断",score:1,title:"档案利用审批依据密级和开放范围。",options:{A:"对",B:"错"},answer:["A"],analysis:"审批核心依据：密级、权限、规定。"},
+    {id:538,subject:"档案工作实务",type:"判断",score:1,title:"档案库房每日需安全检查。",options:{A:"对",B:"错"},answer:["A"],analysis:"防火防盗每日检查是安全制度。"},
+    {id:539,subject:"电子文件归档",type:"判断",score:1,title:"电子档案格式转换需保证内容不变。",options:{A:"对",B:"错"},answer:["A"],analysis:"格式转换核心原则：内容保真。"},
+    {id:540,subject:"档案信息化建设",type:"判断",score:1,title:"档案元数据需长期保存。",options:{A:"对",B:"错"},answer:["A"],analysis:"元数据与档案一并永久保存。"},
+    {id:541,subject:"档案事业概论",type:"判断",score:1,title:"档案工作的政治性是首要属性。",options:{A:"对",B:"错"},answer:["A"],analysis:"政治性是档案工作第一属性。"},
+    {id:542,subject:"档案工作实务",type:"判断",score:1,title:"档案编研是对档案的深度开发。",options:{A:"对",B:"错"},answer:["A"],analysis:"编研是档案资源开发利用高级形式。"},
+    {id:543,subject:"档案法治建设",type:"判断",score:1,title:"档案工作实行统一领导、分级负责。",options:{A:"对",B:"错"},answer:["A"],analysis:"法定领导体制和管理原则。"},
+    {id:544,subject:"档案工作实务",type:"判断",score:1,title:"档案修裱核心技术是托裱法。",options:{A:"对",B:"错"},answer:["A"],analysis:"托裱是纸质档案修复最常用技术。"},
+    {id:545,subject:"电子文件归档",type:"判断",score:1,title:"电子档案安全需防篡改、防泄露。",options:{A:"对",B:"错"},answer:["A"],analysis:"电子档案安全核心三防要求。"},
+    {id:546,subject:"档案信息化建设",type:"判断",score:1,title:"档案网络安全需防火墙防护。",options:{A:"对",B:"错"},answer:["A"],analysis:"防火墙、杀毒、检测是基础防护。"},
+    {id:547,subject:"档案事业概论",type:"判断",score:1,title:"档案与国家安全密切相关。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案事关国家秘密、文化、安全。"},
+    {id:548,subject:"档案工作实务",type:"判断",score:1,title:"档案目录数据库需著录规范。",options:{A:"对",B:"错"},answer:["A"],analysis:"数据库建设核心要求：规范、准确、便捷。"},
+    {id:549,subject:"档案法治建设",type:"判断",score:1,title:"档案损失需承担民事赔偿责任。",options:{A:"对",B:"错"},answer:["A"],analysis:"造成损毁灭失需依法赔偿。"},
+    {id:550,subject:"档案工作实务",type:"判断",score:1,title:"档案整理最终目的是便于保管利用。",options:{A:"对",B:"错"},answer:["A"],analysis:"整理的核心目的：科学保管、方便利用。"},
+    {id:551,subject:"档案事业概论",type:"判断",score:1,title:"档案的凭证价值源于原始记录性。",options:{A:"对",B:"错"},answer:["A"],analysis:"原始记录性是凭证价值的根本来源。"},
+    {id:552,subject:"档案法治建设",type:"判断",score:1,title:"《档案法》仅服务档案部门。",options:{A:"对",B:"错"},answer:["B"],analysis:"立法宗旨是服务全社会经济社会发展。"},
+    {id:553,subject:"档案工作实务",type:"判断",score:1,title:"查全率衡量检索的覆盖率。",options:{A:"对",B:"错"},answer:["A"],analysis:"查全率=检出相关/全部相关。"},
+    {id:554,subject:"电子文件归档",type:"判断",score:1,title:"电子文件形成无印刷环节。",options:{A:"对",B:"错"},answer:["A"],analysis:"电子文件全程数字化，无印刷。"},
+    {id:555,subject:"档案信息化建设",type:"判断",score:1,title:"企业级硬盘是档案存储首选介质。",options:{A:"对",B:"错"},answer:["A"],analysis:"稳定性强，适合专业存储。"},
+    {id:556,subject:"档案事业概论",type:"判断",score:1,title:"档案工作双服务：服务党和国家、人民。",options:{A:"对",B:"错"},answer:["A"],analysis:"新时代档案工作核心服务方向。"},
+    {id:557,subject:"档案工作实务",type:"判断",score:1,title:"声像档案整理以件为单位。",options:{A:"对",B:"错"},answer:["A"],analysis:"声像档案与文书档案统一以件整理。"},
+    {id:558,subject:"外国档案管理",type:"判断",score:1,title:"宏观鉴定理论核心是鉴定形成者职能。",options:{A:"对",B:"错"},answer:["A"],analysis:"加拿大宏观鉴定理论核心观点。"},
+    {id:559,subject:"档案法治建设",type:"判断",score:1,title:"档案开放审核由多部门共同负责。",options:{A:"对",B:"错"},answer:["A"],analysis:"形成单位、档案馆、主管部门联审。"},
+    {id:560,subject:"档案工作实务",type:"判断",score:1,title:"档案防霉核心是控制库房湿度。",options:{A:"对",B:"错"},answer:["A"],analysis:"湿度控制是防霉最核心措施。"},
+    {id:561,subject:"电子文件归档",type:"判断",score:1,title:"电子档案管理第一责任主体是形成单位。",options:{A:"对",B:"错"},answer:["A"],analysis:"谁形成、谁负责，是法定责任。"},
+    {id:562,subject:"档案信息化建设",type:"判断",score:1,title:"档案数据共享需先进行保密审查。",options:{A:"对",B:"错"},answer:["A"],analysis:"安全审查是共享的前置条件。"},
+    {id:563,subject:"档案事业概论",type:"判断",score:1,title:"档案资源建设要求应收尽收、应归尽归。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案资源建设核心工作要求。"},
+    {id:564,subject:"档案工作实务",type:"判断",score:1,title:"档案密级划分依据《保守国家秘密法》。",options:{A:"对",B:"错"},answer:["A"],analysis:"密级严格按照保密法规定划分。"},
+    {id:565,subject:"档案学",type:"判断",score:1,title:"文件生命周期理论核心是分阶段运动。",options:{A:"对",B:"错"},answer:["A"],analysis:"阶段化运动是理论核心观点。"},
+    {id:566,subject:"档案法治建设",type:"判断",score:1,title:"档案服务坚持平等利用原则。",options:{A:"对",B:"错"},answer:["A"],analysis:"公民享有平等利用开放档案的权利。"},
+    {id:567,subject:"档案工作实务",type:"判断",score:1,title:"档案分类号用于检索定位档案。",options:{A:"对",B:"错"},answer:["A"],analysis:"分类号是检索、排序、定位核心标识。"},
+    {id:568,subject:"电子文件归档",type:"判断",score:1,title:"电子文件采集必须包含元数据。",options:{A:"对",B:"错"},answer:["A"],analysis:"文件+元数据同步采集归档。"},
+    {id:569,subject:"档案信息化建设",type:"判断",score:1,title:"档案数字化成果采用通用标准格式。",options:{A:"对",B:"错"},answer:["A"],analysis:"禁用专用加密格式，通用标准优先。"},
+    {id:570,subject:"档案事业概论",type:"判断",score:1,title:"档案工作四性：政治、人民、科学、安全。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案工作四大核心属性。"},
+    {id:571,subject:"档案工作实务",type:"判断",score:1,title:"档案利用收费按国家规定执行。",options:{A:"对",B:"错"},answer:["A"],analysis:"严格执行价格主管部门规定。"},
+    {id:572,subject:"档案法治建设",type:"判断",score:1,title:"安全保密是档案工作法律底线。",options:{A:"对",B:"错"},answer:["A"],analysis:"保密安全是不可突破的法律底线。"},
+    {id:573,subject:"电子文件归档",type:"判断",score:1,title:"电子档案原始性包括内容真实完整。",options:{A:"对",B:"错"},answer:["A"],analysis:"内容、元数据、过程共同构成原始性。"},
+    {id:574,subject:"档案信息化建设",type:"判断",score:1,title:"数字化加工人员需签订保密协议。",options:{A:"对",B:"错"},answer:["A"],analysis:"保密培训、协议、上岗是必备要求。"},
+    {id:575,subject:"档案事业概论",type:"判断",score:1,title:"新中国档案事业始于1949年。",options:{A:"对",B:"错"},answer:["A"],analysis:"1949年新中国成立开启档案事业。"},
+    {id:576,subject:"档案工作实务",type:"判断",score:1,title:"档案保管期限表是鉴定法定依据。",options:{A:"对",B:"错"},answer:["A"],analysis:"期限表是鉴定、划期、销毁核心依据。"},
+    {id:577,subject:"档案法治建设",type:"判断",score:1,title:"档案公布权属于档案所有者。",options:{A:"对",B:"错"},answer:["A"],analysis:"所有权人拥有法定公布权利。"},
+    {id:578,subject:"档案工作实务",type:"判断",score:1,title:"档案去污处理以不损伤原件为原则。",options:{A:"对",B:"错"},answer:["A"],analysis:"无损是档案保护第一原则。"},
+    {id:579,subject:"电子文件归档",type:"判断",score:1,title:"电子档案物理格式指存储结构。",options:{A:"对",B:"错"},answer:["A"],analysis:"物理格式定义：数据存储结构、编码。"},
+    {id:580,subject:"档案信息化建设",type:"判断",score:1,title:"档案容灾备份保障业务连续性。",options:{A:"对",B:"错"},answer:["A"],analysis:"容灾目标：数据完整、业务连续、快速恢复。"},
+    {id:581,subject:"档案事业概论",type:"判断",score:1,title:"档案学基础理论包含来源原则。",options:{A:"对",B:"错"},answer:["A"],analysis:"来源、生命周期、价值论三大基础理论。"},
+    {id:582,subject:"档案工作实务",type:"判断",score:1,title:"档案移交需按期、完整、规范。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案移交三大核心要求。"},
+    {id:583,subject:"档案法治建设",type:"判断",score:1,title:"私人日常笔记不属于档案法范畴。",options:{A:"对",B:"错"},answer:["A"],analysis:"仅对国家社会有价值的记录属于档案。"},
+    {id:584,subject:"档案工作实务",type:"判断",score:1,title:"档案统计分析用于指导工作。",options:{A:"对",B:"错"},answer:["A"],analysis:"统计分析为科学决策、工作指导服务。"},
+    {id:585,subject:"电子文件归档",type:"判断",score:1,title:"电子文件管理无事后补救原则。",options:{A:"对",B:"错"},answer:["A"],analysis:"全程前端管控，拒绝事后补救。"},
+    {id:586,subject:"档案信息化建设",type:"判断",score:1,title:"档案等保责任主体是运营使用单位。",options:{A:"对",B:"错"},answer:["A"],analysis:"网络安全等级保护法定责任主体。"},
+    {id:587,subject:"档案事业概论",type:"判断",score:1,title:"新时代档案工作遵循四个好目标。",options:{A:"对",B:"错"},answer:["A"],analysis:"“四个好”是档案工作基本遵循。"},
+    {id:588,subject:"档案工作实务",type:"判断",score:1,title:"档案整理的灵魂是保持历史联系。",options:{A:"对",B:"错"},answer:["A"],analysis:"历史有机联系是整理工作灵魂。"},
+    {id:589,subject:"档案法治建设",type:"判断",score:1,title:"档案主管部门统一监督管理档案工作。",options:{A:"对",B:"错"},answer:["A"],analysis:"法定监管职责：统一监督、统一管理。"},
+    {id:590,subject:"档案工作实务",type:"判断",score:1,title:"档案装具需符合国家标准。",options:{A:"对",B:"错"},answer:["A"],analysis:"装具选择必须符合国家专业标准。"},
+    {id:591,subject:"电子文件归档",type:"判断",score:1,title:"电子档案销毁需彻底不可恢复。",options:{A:"对",B:"错"},answer:["A"],analysis:"销毁核心要求：审批、备案、不可恢复。"},
+    {id:592,subject:"档案信息化建设",type:"判断",score:1,title:"档案信息系统升级兼容原有数据。",options:{A:"对",B:"错"},answer:["A"],analysis:"兼容历史数据是升级必备要求。"},
+    {id:593,subject:"档案事业概论",type:"判断",score:1,title:"档案的社会价值是资政育人。",options:{A:"对",B:"错"},answer:["A"],analysis:"资政、为民、传承是社会价值核心。"},
+    {id:594,subject:"档案工作实务",type:"判断",score:1,title:"档案检索核心目标是快速精准查找。",options:{A:"对",B:"错"},answer:["A"],analysis:"检索工作核心目的：精准、高效查找。"},
+    {id:595,subject:"档案法治建设",type:"判断",score:1,title:"档案监督检查不含人员编制内容。",options:{A:"对",B:"错"},answer:["A"],analysis:"检查核心：制度、业务、安全、利用。"},
+    {id:596,subject:"档案工作实务",type:"判断",score:1,title:"档案保护技术研究损毁原因和修复方法。",options:{A:"对",B:"错"},answer:["A"],analysis:"保护技术研究范畴：损毁、防护、修复。"},
+    {id:597,subject:"电子文件归档",type:"判断",score:1,title:"电子档案与纸质档案互补共存。",options:{A:"对",B:"错"},answer:["A"],analysis:"二者同等效力、同步归档、互补使用。"},
+    {id:598,subject:"档案信息化建设",type:"判断",score:1,title:"档案数字资源特征是数字化、网络化。",options:{A:"对",B:"错"},answer:["A"],analysis:"数字资源核心特征：数字、网络、共享。"},
+    {id:599,subject:"档案事业概论",type:"判断",score:1,title:"档案工作是国家治理基础性工作。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案是国家治理基础支撑、凭证保障。"},
+        {id:600,subject:"档案工作实务",type:"判断",score:1,title:"档案管理核心环节：收集、整理、保管、利用。",options:{A:"对",B:"错"},answer:["A"],analysis:"档案全流程管理四大核心环节。"}
+];
+
+        // 2. 本地存储数据（做题记录、错题本）
+        let userData = JSON.parse(localStorage.getItem('zdExamData')) || {
+            doneQuestions: {}, // 已做题目 {id: {answer: [], isCorrect: boolean}}
+            errorQuestions: [] // 错题ID列表
+        };
+
+        // 3. 全局变量
+        let currentQuestionId = 1; // 当前显示的题目ID
+        const totalQuestionNum = questionBank.length; // 实际总题数（示例为81题）
+
+        // 4. DOM元素
+        const $ = id => document.getElementById(id);
+        const questionBox = $('questionBox');
+        const analysisBox = $('analysisBox');
+        const analysisContent = $('analysisContent');
+        const currentQ = $('currentQ');
+        const doneNum = $('doneNum');
+        const undoneNum = $('undoneNum');
+        const totalRate = $('totalRate');
+        const singleRate = $('singleRate');
+        const multiRate = $('multiRate');
+        const judgeRate = $('judgeRate');
+        const errorNum = $('errorNum');
+        const errorList = $('errorList');
+
+        // 5. 初始化页面
+        init();
+        function init() {
+            renderQuestion(currentQuestionId); // 渲染当前题目
+            updateStat(); // 更新统计数据
+            renderErrorList(); // 渲染错题本
+            bindEvents(); // 绑定事件
+        }
+
+        // 6. 渲染题目
+        function renderQuestion(id) {
+            const question = questionBank.find(q => q.id === id);
+            if (!question) return;
+
+            // 更新页码
+            currentQ.textContent = id;
+
+            // 构建题目HTML
+            let html = `
+                <div class="question-title">
+                    <span class="subject">${question.subject}</span>
+                    <span class="type">${question.type}</span>
+                    ${question.title}
+                </div>
+                <div class="options">
+            `;
+
+            // 构建选项
+            const options = question.options;
+            const userAnswer = userData.doneQuestions[id]?.answer || [];
+            const isDone = !!userData.doneQuestions[id];
+            const isCorrect = userData.doneQuestions[id]?.isCorrect;
+
+            for (const [key, value] of Object.entries(options)) {
+                let className = 'option-item';
+                if (userAnswer.includes(key)) className += ' checked';
+                if (isDone) {
+                    if (question.answer.includes(key)) className += ' correct';
+                    else if (userAnswer.includes(key) && !question.answer.includes(key)) className += ' wrong';
+                }
+                html += `<div class="${className}" data-key="${key}">${key}：${value}</div>`;
+            }
+
+            html += `</div>`;
+            questionBox.innerHTML = html;
+
+            // 渲染解析
+            analysisContent.textContent = `正确答案：${question.answer.join('、')}\n\n解析：${question.analysis}`;
+            // 隐藏解析
+            analysisBox.style.display = 'none';
+
+            // 绑定选项点击事件
+            document.querySelectorAll('.option-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (isDone) return; // 已做过的题目不可修改
+                    // 单选逻辑：清空其他选中状态
+                    document.querySelectorAll('.option-item').forEach(i => i.classList.remove('checked'));
+                    this.classList.add('checked');
+                    // 保存答案
+                    const selectedKey = this.dataset.key;
+                    userData.doneQuestions[id] = {
+                        answer: [selectedKey],
+                        isCorrect: question.answer.includes(selectedKey)
+                    };
+                    // 保存到本地存储
+                    localStorage.setItem('zdExamData', JSON.stringify(userData));
+                    // 更新统计
+                    updateStat();
+                    // 重新渲染（显示对错）
+                    renderQuestion(id);
+                });
+            });
+        }
+
+        // 7. 更新统计数据
+        function updateStat() {
+            const doneCount = Object.keys(userData.doneQuestions).length;
+            const undoneCount = totalQuestionNum - doneCount;
+            
+            // 计算正确率
+            let totalCorrect = 0;
+            let singleCorrect = 0, singleTotal = 0;
+            let multiCorrect = 0, multiTotal = 0;
+            let judgeCorrect = 0, judgeTotal = 0;
+
+            for (const [id, data] of Object.entries(userData.doneQuestions)) {
+                const question = questionBank.find(q => q.id === Number(id));
+                if (!question) continue;
+
+                if (data.isCorrect) totalCorrect++;
+
+                switch (question.type) {
+                    case '单选':
+                        singleTotal++;
+                        if (data.isCorrect) singleCorrect++;
+                        break;
+                    case '多选':
+                        multiTotal++;
+                        if (data.isCorrect) multiCorrect++;
+                        break;
+                    case '判断':
+                        judgeTotal++;
+                        if (data.isCorrect) judgeCorrect++;
+                        break;
+                }
+            }
+
+            // 更新DOM
+            doneNum.textContent = doneCount;
+            undoneNum.textContent = undoneCount;
+            totalRate.textContent = doneCount ? (totalCorrect / doneCount * 100).toFixed(2) + '%' : '0.00%';
+            singleRate.textContent = singleTotal ? (singleCorrect / singleTotal * 100).toFixed(2) + '%' : '0.00%';
+            multiRate.textContent = multiTotal ? (multiCorrect / multiTotal * 100).toFixed(2) + '%' : '0.00%';
+            judgeRate.textContent = judgeTotal ? (judgeCorrect / judgeTotal * 100).toFixed(2) + '%' : '0.00%';
+            errorNum.textContent = userData.errorQuestions.length;
+        }
+
+        // 8. 渲染错题本
+        function renderErrorList() {
+            if (userData.errorQuestions.length === 0) {
+                errorList.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">暂无错题，快来刷题吧！</div>';
+                return;
+            }
+
+            let html = '';
+            userData.errorQuestions.forEach(id => {
+                const question = questionBank.find(q => q.id === id);
+                if (!question) return;
+                const userAnswer = userData.doneQuestions[id]?.answer || [];
+                html += `
+                    <div class="error-item">
+                        <div class="q-title">${question.id}、${question.title}</div>
+                        <div class="q-ans">你的答案：${userAnswer.join('、')} | 正确答案：${question.answer.join('、')}</div>
+                        <div class="q-analysis">解析：${question.analysis}</div>
+                    </div>
+                `;
+            });
+            errorList.innerHTML = html;
+        }
+
+        // 9. 绑定所有事件
+        function bindEvents() {
+            // 上一题
+            $('prevQ').addEventListener('click', () => {
+                if (currentQuestionId > 1) {
+                    currentQuestionId--;
+                    renderQuestion(currentQuestionId);
+                }
+            });
+
+            // 下一题
+            $('nextQ').addEventListener('click', () => {
+                if (currentQuestionId < totalQuestionNum) {
+                    currentQuestionId++;
+                    renderQuestion(currentQuestionId);
+                }
+            });
+
+            // 查看解析
+            $('showAnalysis').addEventListener('click', () => {
+                analysisBox.style.display = analysisBox.style.display === 'none' ? 'block' : 'none';
+            });
+
+            // 加入错题本
+            $('addError').addEventListener('click', () => {
+                if (!userData.errorQuestions.includes(currentQuestionId)) {
+                    userData.errorQuestions.push(currentQuestionId);
+                    localStorage.setItem('zdExamData', JSON.stringify(userData));
+                    updateStat();
+                    renderErrorList();
+                    alert('已加入错题本！');
+                } else {
+                    alert('该题目已在错题本中！');
+                }
+            });
+
+            // 清空错题本
+            $('clearError').addEventListener('click', () => {
+                if (confirm('确定清空错题本吗？')) {
+                    userData.errorQuestions = [];
+                    localStorage.setItem('zdExamData', JSON.stringify(userData));
+                    updateStat();
+                    renderErrorList();
+                }
+            });
+
+            // 切换标签页
+            document.querySelectorAll('.tab-item').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有active
+                    document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    // 添加active
+                    this.classList.add('active');
+                    $(this.dataset.tab).classList.add('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
